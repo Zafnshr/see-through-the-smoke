@@ -1,35 +1,16 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @layer base {
-  :root {
-    --bg-canvas: #f8fafc;
-    --bg-elevated: #ffffff;
-    --bg-subtle: #f1f5f9;
-    --text-primary: #0f172a;
-    --text-muted: #475569;
-    --border-hairline: rgba(15, 23, 42, 0.1);
-  }
-
-  .dark {
-    --bg-canvas: #070b12;
-    --bg-elevated: #0e1624;
-    --bg-subtle: #141f33;
-    --text-primary: #e6eef8;
-    --text-muted: #94a3b8;
-    --border-hairline: rgba(148, 163, 184, 0.15);
-  }
-
   html {
     scroll-behavior: smooth;
+    background-color: #fafaf9;
+    color: #111318;
   }
 
   body {
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
+    background-color: #fafaf9;
+    color: #111318;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   html[dir='rtl'] body {
@@ -38,6 +19,7 @@
 
   h1, h2, h3, .font-display {
     font-family: 'Space Grotesk', 'Inter', sans-serif;
+    letter-spacing: -0.025em;
   }
 
   html[dir='rtl'] h1,
@@ -45,46 +27,12 @@
   html[dir='rtl'] h3,
   html[dir='rtl'] .font-display {
     font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+    letter-spacing: 0;
   }
 
   .font-mono-data {
     font-family: 'JetBrains Mono', monospace;
   }
-}
-
-@keyframes ciliaWave {
-  0%, 100% {
-    transform: rotate(-10deg);
-  }
-  50% {
-    transform: rotate(12deg);
-  }
-}
-
-@keyframes pulseSlow {
-  0%, 100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 0.9;
-  }
-}
-
-.animate-cilia {
-  transform-box: fill-box;
-  transform-origin: bottom center;
-  animation: ciliaWave 1.6s ease-in-out infinite;
-}
-
-.animate-cilia-stalled {
-  transform-box: fill-box;
-  transform-origin: bottom center;
-  transform: rotate(22deg);
-  opacity: 0.45;
-}
-
-.animate-pulse-slow {
-  animation: pulseSlow 2.6s ease-in-out infinite;
 }
 
 @media print {
@@ -93,10 +41,7 @@
   }
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
-  }
-  .print-only-sheet {
-    display: block !important;
+    color: #111318 !important;
   }
   .print-page-break {
     page-break-after: always;

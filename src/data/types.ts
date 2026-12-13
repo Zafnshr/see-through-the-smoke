@@ -1,6 +1,5 @@
 export type Lang = 'en' | 'ar';
 export type AudienceMode = 'public' | 'medical';
-export type ThemeMode = 'dark' | 'light';
 export type ExposureId = 'cigarette' | 'shisha' | 'vape' | 'passive';
 
 export interface BiText {
@@ -23,10 +22,10 @@ export interface ExposureItem {
   };
   pharmacologyNote: { en: string; ar: string };
   metrics: {
-    ciliaIntegrity: number; // 0-100
-    coBurden: number; // 0-100
-    particulateLoad: number; // 0-100
-    nicotineDependenceRisk: number; // 0-100
+    ciliaIntegrity: number;
+    coBurden: number;
+    particulateLoad: number;
+    nicotineDependenceRisk: number;
   };
 }
 

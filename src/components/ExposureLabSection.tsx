@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { Activity, AlertTriangle, FlaskConical, Pill } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { FlaskConical, Pill } from 'lucide-react';
 import { EXPOSURES } from '../data/exposures';
 import { pickText } from '../data/i18n';
 import type { AudienceMode, ExposureId, Lang } from '../data/types';
@@ -9,79 +10,77 @@ interface ExposureLabSectionProps {
   mode: AudienceMode;
 }
 
-const ACCENT_MAP: Record<ExposureId, { ring: string; stroke: string; badge: string; glow: string }> = {
-  cigarette: {
-    ring: 'border-rose-500 bg-rose-500/10 text-rose-700 dark:border-rose-400 dark:text-rose-300',
-    stroke: '#f43f5e',
-    badge: 'bg-rose-500/15 text-rose-700 dark:text-rose-300',
-    glow: 'rgba(244, 63, 94, 0.25)',
-  },
-  shisha: {
-    ring: 'border-amber-500 bg-amber-500/10 text-amber-700 dark:border-amber-400 dark:text-amber-300',
-    stroke: '#f59e0b',
-    badge: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
-    glow: 'rgba(245, 158, 11, 0.25)',
-  },
-  vape: {
-    ring: 'border-cyan-500 bg-cyan-500/10 text-cyan-700 dark:border-cyan-400 dark:text-cyan-300',
-    stroke: '#22d3ee',
-    badge: 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300',
-    glow: 'rgba(34, 211, 238, 0.25)',
-  },
-  passive: {
-    ring: 'border-pink-500 bg-pink-500/10 text-pink-700 dark:border-pink-400 dark:text-pink-300',
-    stroke: '#fb7185',
-    badge: 'bg-pink-500/15 text-pink-700 dark:text-pink-300',
-    glow: 'rgba(251, 113, 133, 0.25)',
-  },
+const ACCENT_HEX: Record<ExposureId, string> = {
+  cigarette: '#DC2626',
+  shisha: '#D97706',
+  vape: '#0B66FF',
+  passive: '#E11D48',
 };
 
 export function ExposureLabSection({ lang, mode }: ExposureLabSectionProps) {
   const [selected, setSelected] = useState<ExposureId>('cigarette');
+  const lungGroupRef = useRef<SVGGElement | null>(null);
+  const ciliaGroupRef = useRef<SVGGElement | null>(null);
+
   const item = EXPOSURES.find((e) => e.id === selected) ?? EXPOSURES[0];
-  const theme = ACCENT_MAP[item.id];
+  const hex = ACCENT_HEX[item.id];
   const ciliaStalled = item.metrics.ciliaIntegrity < 45;
 
-  const metricRows = [
-    {
-      label: lang === 'en' ? 'Cilia Clearance Integrity' : 'كفاءة أهداب التنظيف',
-      val: item.metrics.ciliaIntegrity,
-      bar: 'bg-cyan-500',
-    },
-    {
-      label: lang === 'en' ? 'Carbon Monoxide (CO) Burden' : 'عبء أول أكسيد الكربون (CO)',
-      val: item.metrics.coBurden,
-      bar: 'bg-amber-500',
-    },
-    {
-      label: lang === 'en' ? 'Particulate / Aerosol Load' : 'حمل الجسيمات والهباء',
-      val: item.metrics.particulateLoad,
-      bar: 'bg-rose-500',
-    },
-    {
-      label: lang === 'en' ? 'Nicotine Dependence Potential' : 'خطر الاعتماد على النيكوتين',
-      val: item.metrics.nicotineDependenceRisk,
-      bar: 'bg-violet-500',
-    },
+  // GSAP living lung breath + cilia motion modulated by exposure integrity
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (lungGroupRef.current) {
+        gsap.to(lungGroupRef.current, {
+          scale: item.id === 'cigarette' ? 1.015 : 1.035,
+          transformOrigin: '50% 50%',
+          duration: item.id === 'cigarette' ? 2.8 : 1.9,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+      }
+      if (ciliaGroupRef.current) {
+        const lines = ciliaGroupRef.current.querySelectorAll('line');
+        if (ciliaStalled) {
+          gsap.to(lines, {
+            rotation: 26,
+            transformOrigin: 'bottom center',
+            duration: 0.5,
+            ease: 'power2.out',
+          });
+        } else {
+          gsap.to(lines, {
+            rotation: 12,
+            transformOrigin: 'bottom center',
+            duration: 0.7,
+            stagger: { each: 0.04, repeat: -1, yoyo: true },
+            ease: 'sine.inOut',
+          });
+        }
+      }
+    });
+    return () => ctx.revert();
+  }, [item.id, ciliaStalled]);
+
+  const metrics = [
+    { label: lang === 'en' ? 'Cilia Clearance' : 'كفاءة الأهداب', val: item.metrics.ciliaIntegrity, color: '#0B66FF' },
+    { label: lang === 'en' ? 'Carbon Monoxide' : 'أول أكسيد الكربون', val: item.metrics.coBurden, color: '#D97706' },
+    { label: lang === 'en' ? 'Particulate Load' : 'حمل الجسيمات', val: item.metrics.particulateLoad, color: '#DC2626' },
   ];
 
   return (
-    <section id="lab" className="border-b border-slate-200/80 py-14 dark:border-slate-800/80 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="inline-flex items-center gap-1.5 font-mono-data text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
-              <FlaskConical className="h-3.5 w-3.5" />
-              {lang === 'en' ? 'Interactive Exposure Lab' : 'مختبر مقارنة أنواع التدخين'}
-            </span>
-            <h2 className="font-display mt-2 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-              {lang === 'en' ? 'Pick an exposure to inspect the respiratory tree' : 'اختر نوع التعرّض وشوف تأثيره على الجهاز التنفسي'}
-            </h2>
-          </div>
-        </div>
+    <section id="lab" className="reveal-section border-b border-black/[0.06] py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5">
+        <span className="inline-flex items-center gap-1.5 font-mono-data text-xs font-semibold text-[#0B66FF]">
+          <FlaskConical className="h-3.5 w-3.5" />
+          {lang === 'en' ? '02 · EXPOSURE LAB' : '٠٢ · مختبر الفسيولوجيا'}
+        </span>
+        <h2 className="font-display mt-2 text-3xl font-bold text-[#111318] sm:text-4xl">
+          {lang === 'en' ? 'One airway under four exposures' : 'ممر تنفسي واحد تحت ٤ أنواع تعرّض'}
+        </h2>
 
-        {/* Product Switcher */}
-        <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        {/* Clean Pill Switcher */}
+        <div className="mt-6 flex flex-wrap gap-2">
           {EXPOSURES.map((exp) => {
             const active = exp.id === item.id;
             return (
@@ -89,193 +88,129 @@ export function ExposureLabSection({ lang, mode }: ExposureLabSectionProps) {
                 key={exp.id}
                 type="button"
                 onClick={() => setSelected(exp.id)}
-                className={`rounded-xl border px-3.5 py-3 text-start transition ${
+                className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
                   active
-                    ? ACCENT_MAP[exp.id].ring
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-800 dark:bg-[#0E1624] dark:text-slate-300'
+                    ? 'bg-[#111318] text-white'
+                    : 'border border-black/10 bg-white text-[#525866] hover:text-[#111318]'
                 }`}
               >
-                <div className="font-display text-sm font-bold">{pickText(exp.label, lang, mode)}</div>
-                <div className="mt-0.5 text-[11px] opacity-80">{pickText(exp.tagline, lang, mode)}</div>
+                {pickText(exp.label, lang, mode)}
               </button>
             );
           })}
         </div>
 
-        {/* Main Lab Grid */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          {/* Dynamic SVG Respiratory Tree + Metrics */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0E1624] lg:col-span-5">
-            <div className="relative flex flex-col items-center rounded-xl bg-slate-950 p-4">
-              <svg viewBox="0 0 320 260" className="h-60 w-full max-w-xs">
-                {/* Trachea */}
-                <rect x="150" y="12" width="20" height="72" rx="6" fill="#1e293b" stroke={theme.stroke} strokeWidth="2" />
-                {[24, 38, 52, 66].map((y) => (
-                  <line key={y} x1="152" y1={y} x2="168" y2={y} stroke="#475569" strokeWidth="2" />
-                ))}
-
-                {/* Left & Right Lung Silhouettes */}
-                <path
-                  d="M145 78 C110 75, 58 105, 52 168 C48 210, 72 232, 118 228 C138 226, 146 210, 146 185 Z"
-                  fill={theme.glow}
-                  stroke={theme.stroke}
-                  strokeWidth="2"
-                />
-                <path
-                  d="M175 78 C210 75, 262 105, 268 168 C272 210, 248 232, 202 228 C182 226, 174 210, 174 185 Z"
-                  fill={theme.glow}
-                  stroke={theme.stroke}
-                  strokeWidth="2"
-                />
-
-                {/* Main Bronchi & Bronchioles */}
-                <path
-                  d="M160 82 L120 120 L88 158 M120 120 L125 178 M160 82 L200 120 L232 158 M200 120 L195 178"
-                  fill="none"
-                  stroke="#e2e8f0"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                />
-
-                {/* Alveoli Clusters */}
-                {[
-                  [85, 165], [125, 185], [96, 198], [235, 165], [195, 185], [224, 198],
-                ].map(([cx, cy], idx) => (
-                  <circle
-                    key={idx}
-                    cx={cx}
-                    cy={cy}
-                    r="11"
-                    fill={theme.stroke}
-                    opacity="0.35"
-                    className="animate-pulse-slow"
+        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-center">
+          {/* Living Lung SVG Stage */}
+          <div className="rounded-3xl border border-black/10 bg-white p-6 shadow-[0_20px_50px_rgba(17,19,24,0.05)] lg:col-span-5">
+            <div className="relative rounded-2xl bg-[#FAFAF9] p-4">
+              <svg viewBox="0 0 320 260" className="mx-auto h-60 w-full max-w-xs">
+                <g ref={lungGroupRef}>
+                  <rect x="150" y="14" width="20" height="68" rx="6" fill="#E2E8F0" stroke={hex} strokeWidth="2.2" />
+                  <path
+                    d="M145 76 C110 72, 58 104, 52 166 C48 206, 72 226, 118 222 C138 220, 146 205, 146 180 Z"
+                    fill={`${hex}1A`}
+                    stroke={hex}
+                    strokeWidth="2.4"
                   />
-                ))}
+                  <path
+                    d="M175 76 C210 72, 262 104, 268 166 C272 206, 248 226, 202 222 C182 220, 174 205, 174 180 Z"
+                    fill={`${hex}1A`}
+                    stroke={hex}
+                    strokeWidth="2.4"
+                  />
+                  <path
+                    d="M160 80 L120 118 L88 156 M120 118 L125 174 M160 80 L200 118 L232 156 M200 118 L195 174"
+                    fill="none"
+                    stroke="#111318"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                  />
+                </g>
 
-                {/* Passive / Pregnancy Placental Overlay */}
-                {item.id === 'passive' && (
+                {mode === 'medical' && (
                   <g>
-                    <rect x="208" y="16" width="98" height="44" rx="10" fill="#4c0519" stroke="#fb7185" strokeWidth="1.5" />
-                    <text x="217" y="34" fill="#fda4af" fontSize="9.5" fontFamily="monospace" fontWeight="700">
-                      FETAL / CHILD
-                    </text>
-                    <text x="217" y="48" fill="#fde68a" fontSize="9" fontFamily="monospace">
-                      CO → HbF ↑
+                    <rect x="12" y="12" width="112" height="24" rx="12" fill="#FFFFFF" stroke={hex} strokeWidth="1.5" />
+                    <text x="68" y="28" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fontWeight="700" fill={hex}>
+                      {item.id === 'shisha' ? 'COHb 250×' : item.id === 'vape' ? 'α4β2 POD' : item.id === 'passive' ? 'HbF–CO ↑' : 'ELASTASE ↑'}
                     </text>
                   </g>
                 )}
 
-                {/* Microscopic Cilia Strip Inset */}
-                <rect x="18" y="218" width="284" height="32" rx="8" fill="#0f172a" stroke="#334155" />
-                {Array.from({ length: 14 }).map((_, i) => (
-                  <line
-                    key={i}
-                    x1={36 + i * 19}
-                    y1={244}
-                    x2={36 + i * 19}
-                    y2={227}
-                    stroke={ciliaStalled ? '#f43f5e' : '#22d3ee'}
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    className={ciliaStalled ? 'animate-cilia-stalled' : 'animate-cilia'}
-                  />
-                ))}
-                <text x="160" y="242" textAnchor="middle" fill="#cbd5e1" fontSize="9" fontFamily="monospace">
-                  {ciliaStalled ? 'CILIA: PARALYZED / STALLED' : 'CILIA: IRRITATED / REDUCED BEAT'}
-                </text>
+                <rect x="20" y="220" width="280" height="30" rx="8" fill="#FFFFFF" stroke="#E2E8F0" />
+                <g ref={ciliaGroupRef}>
+                  {Array.from({ length: 14 }).map((_, i) => (
+                    <line
+                      key={i}
+                      x1={38 + i * 19}
+                      y1={244}
+                      x2={38 + i * 19}
+                      y2={228}
+                      stroke={ciliaStalled ? '#DC2626' : '#0B66FF'}
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                    />
+                  ))}
+                </g>
               </svg>
             </div>
 
-            {/* Quantitative Profile Bars */}
             <div className="mt-5 space-y-3">
-              {metricRows.map((m) => (
+              {metrics.map((m) => (
                 <div key={m.label}>
-                  <div className="mb-1 flex justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
+                  <div className="mb-1 flex justify-between text-xs font-semibold text-[#111318]">
                     <span>{m.label}</span>
                     <span className="font-mono-data">{m.val}%</span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                    <div className={`h-full rounded-full transition-all duration-500 ${m.bar}`} style={{ width: `${m.val}%` }} />
+                  <div className="h-1.5 overflow-hidden rounded-full bg-[#ECEEF2]">
+                    <div
+                      className="h-full rounded-full transition-all duration-500"
+                      style={{ width: `${m.val}%`, backgroundColor: m.color }}
+                    />
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Right Scientific & Public Readout */}
-          <div className="flex flex-col gap-4 lg:col-span-7">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0E1624]">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-                  {pickText(item.label, lang, mode)}
-                </h3>
-                <span className={`rounded-full px-3 py-1 text-xs font-semibold ${theme.badge}`}>
-                  {mode === 'medical'
-                    ? lang === 'en'
-                      ? 'Medical / RS Module Depth'
-                      : 'العمق الإكلينيكي (RS)'
-                    : lang === 'en'
-                      ? 'Public Reality Check'
-                      : 'شرح مبسط للجمهور'}
-                </span>
-              </div>
-
-              {/* Constituents chips */}
-              <div className="mt-4 flex flex-wrap gap-2">
-                {(lang === 'en' ? item.keyConstituents.en : item.keyConstituents.ar).map((chip) => (
-                  <span
-                    key={chip}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
-                  >
-                    {chip}
-                  </span>
-                ))}
-              </div>
-
-              {mode === 'public' ? (
-                <div className="mt-5 space-y-4">
-                  <p className="text-base leading-relaxed text-slate-700 dark:text-slate-200">
-                    {lang === 'en' ? item.publicSummary.en : item.publicSummary.ar}
-                  </p>
-                  <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-900 dark:text-amber-200">
-                    <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
-                    <p>{lang === 'en' ? item.publicRealityCheck.en : item.publicRealityCheck.ar}</p>
-                  </div>
-                </div>
-              ) : (
-                <div className="mt-5 space-y-4">
-                  <div>
-                    <h4 className="flex items-center gap-2 text-sm font-bold text-cyan-700 dark:text-cyan-300">
-                      <Activity className="h-4 w-4" />
-                      {lang === 'en' ? item.medicalMechanisms.title.en : item.medicalMechanisms.title.ar}
-                    </h4>
-                    <ul className="mt-2.5 space-y-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                      {(lang === 'en' ? item.medicalMechanisms.points.en : item.medicalMechanisms.points.ar).map((pt, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500" />
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              )}
+          {/* Concise Copy */}
+          <div className="space-y-5 lg:col-span-7">
+            <div>
+              <h3 className="font-display text-2xl font-bold text-[#111318]">
+                {pickText(item.label, lang, mode)}
+              </h3>
+              <p className="mt-1 text-xs font-medium text-[#525866]">{pickText(item.tagline, lang, mode)}</p>
             </div>
 
-            {/* Pharmacology & Cessation Box (always visible in Medical, concise tip in Public) */}
-            <div className="rounded-2xl border border-cyan-500/30 bg-cyan-500/5 p-5 dark:bg-cyan-950/20">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
-                <Pill className="h-4 w-4" />
-                <span>
-                  {lang === 'en'
-                    ? 'Nicotine Receptor Pharmacology & Evidence-Based Cessation'
-                    : 'فارماكولوجي مستقبلات النيكوتين وعلاجات الإقلاع'}
-                </span>
+            {mode === 'public' ? (
+              <div className="space-y-4">
+                <p className="text-base leading-relaxed text-[#3D4350]">
+                  {lang === 'en' ? item.publicSummary.en : item.publicSummary.ar}
+                </p>
+                <div className="rounded-2xl border border-[#D97706]/30 bg-[#FFFBEB] p-4 text-sm text-[#92400E]">
+                  {lang === 'en' ? item.publicRealityCheck.en : item.publicRealityCheck.ar}
+                </div>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
-                {lang === 'en' ? item.pharmacologyNote.en : item.pharmacologyNote.ar}
-              </p>
-            </div>
+            ) : (
+              <div className="space-y-4">
+                <ul className="space-y-2 text-sm leading-relaxed text-[#3D4350]">
+                  {(lang === 'en' ? item.medicalMechanisms.points.en : item.medicalMechanisms.points.ar).map((pt, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: hex }} />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="rounded-2xl border border-[#0B66FF]/20 bg-[#0B66FF]/[0.04] p-4 text-xs leading-relaxed text-[#111318]">
+                  <div className="mb-1 flex items-center gap-1.5 font-bold text-[#0B66FF]">
+                    <Pill className="h-3.5 w-3.5" />
+                    <span>{lang === 'en' ? 'Cessation Pharmacology' : 'فارماكولوجي الإقلاع'}</span>
+                  </div>
+                  {lang === 'en' ? item.pharmacologyNote.en : item.pharmacologyNote.ar}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
