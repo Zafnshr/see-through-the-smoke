@@ -3,14 +3,12 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from './components/Navbar';
 import { HeroStage } from './components/HeroStage';
-import { SmokeRevealJourney } from './components/SmokeRevealJourney';
-import { EgyptTrapQuiz } from './components/EgyptTrapQuiz';
-import { ClearAirPuzzle } from './components/ClearAirPuzzle';
-import { LifeRecoveryHub } from './components/LifeRecoveryHub';
-import { PosterShowcase } from './components/PosterShowcase';
+import { DisguiseSpotlight } from './components/DisguiseSpotlight';
+import { MythRealityDeck } from './components/MythRealityDeck';
+import { LifeRecoveryStudio } from './components/LifeRecoveryStudio';
+import { PosterGallery } from './components/PosterGallery';
 import { SourcesModal } from './components/SourcesModal';
-import { PrintableExecutiveView } from './components/PrintableViews';
-import type { Lang } from './data/bilingualContent';
+import type { Lang } from './data/content';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,23 +17,12 @@ export default function App() {
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
-  const printMode =
-    typeof window !== 'undefined'
-      ? new URLSearchParams(window.location.search).get('print')
-      : null;
-
   useEffect(() => {
-    if (printMode === 'executive') {
-      document.documentElement.lang = 'en';
-      document.documentElement.dir = 'ltr';
-      return;
-    }
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  }, [lang, printMode]);
+  }, [lang]);
 
   useEffect(() => {
-    if (printMode) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
 
@@ -75,11 +62,7 @@ export default function App() {
     }, rootRef);
 
     return () => ctx.revert();
-  }, [printMode]);
-
-  if (printMode === 'executive') {
-    return <PrintableExecutiveView />;
-  }
+  }, []);
 
   return (
     <div ref={rootRef} className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
@@ -90,11 +73,10 @@ export default function App() {
       />
       <main>
         <HeroStage lang={lang} />
-        <SmokeRevealJourney lang={lang} />
-        <EgyptTrapQuiz lang={lang} />
-        <ClearAirPuzzle lang={lang} />
-        <LifeRecoveryHub lang={lang} />
-        <PosterShowcase lang={lang} />
+        <DisguiseSpotlight lang={lang} />
+        <MythRealityDeck lang={lang} />
+        <LifeRecoveryStudio lang={lang} />
+        <PosterGallery lang={lang} />
       </main>
       <SourcesModal
         lang={lang}

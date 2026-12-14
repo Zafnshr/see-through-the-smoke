@@ -1,30 +1,29 @@
-/* Hallmark · Hybrid Daylight Campaign · posture: committed · nav: bilingual-bar · footer: qr-colophon · hero: cinema-split */
+/* Hallmark · Leica Alabaster Editorial · posture: restrained · nav: single-row · footer: qr-colophon · hero: cinema-split */
 @import "tailwindcss";
 
 :root {
   --font-display: 'Instrument Serif', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-ar: 'Alexandria', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-ar: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
 
-  --bg: #F6F5F0;
-  --bg-header: rgba(246, 245, 240, 0.94);
+  --bg: #F6F6F4;
+  --bg-header: rgba(246, 246, 244, 0.94);
   --surface: #FDFDFB;
+  --surface-soft: #EFECE6;
   --surface-tint: #EEF4FF;
-  --surface-coral: #FFF1F2;
+  --surface-ember: #FFF2F0;
   --surface-teal: #ECFDF5;
-  --surface-amber: #FFFBEB;
-  --surface-print: #FDFDFB;
 
   --ink: #111315;
-  --ink-secondary: rgba(17, 19, 21, 0.76);
-  --ink-muted: rgba(17, 19, 21, 0.56);
+  --ink-secondary: rgba(17, 19, 21, 0.74);
+  --ink-muted: rgba(17, 19, 21, 0.54);
   --line: rgba(17, 19, 21, 0.11);
 
   --accent: #0066FF;
-  --crimson: #D92B3A;
+  --ember: #D93829;
   --teal: #0D9488;
-  --amber: #D97706;
-  --scrim: rgba(17, 19, 21, 0.68);
+  --scrim: rgba(17, 19, 21, 0.65);
+  --hero-wash: rgba(17, 19, 21, 0.24);
   --thumb-shadow: rgba(17, 19, 21, 0.22);
 
   --radius-lg: 24px;
@@ -65,9 +64,13 @@
   html[lang="ar"] h3,
   html[lang="ar"] .font-serif {
     font-family: var(--font-ar);
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0;
-    line-height: 1.24;
+    line-height: 1.38;
+  }
+
+  html[lang="ar"] p {
+    line-height: 1.75;
   }
 
   button, a, input, summary {
@@ -115,19 +118,6 @@ html[dir="rtl"] .track-glide {
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes pulseFloat {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -6px, 0);
-  }
-}
-
-.breath-float {
-  animation: pulseFloat 5.5s ease-in-out infinite;
-}
-
 input[type="range"].gallery-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -164,19 +154,5 @@ input[type="range"].gallery-slider::-moz-range-thumb {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 12mm;
-  }
-  html, body {
-    background: var(--surface-print) !important;
-    color: var(--ink) !important;
-  }
-  .no-print {
-    display: none !important;
   }
 }
