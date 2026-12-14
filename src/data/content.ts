@@ -17,7 +17,8 @@ export const SITE_COPY = {
     recovery: { en: 'Recovery', ar: 'التعافي' },
     posters: { en: 'Posters', ar: 'البوسترات' },
   },
-  sourcesBtn: { en: 'Sources', ar: 'المصادر' },
+  sourcesBtn: { en: 'Members & References', ar: 'الفريق والمصادر' },
+  sourcesBtnShort: { en: 'Members & Refs', ar: 'الفريق والمصادر' },
   hero: {
     title: { en: 'See through the smoke.', ar: 'شوف الحقيقة ورا الدخان.' },
     lead: {

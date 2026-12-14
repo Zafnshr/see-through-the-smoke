@@ -25,13 +25,23 @@ export function HeroStage({ lang }: HeroStageProps) {
       <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="hero-stagger lg:col-span-5">
           <h1
-            className={`leading-[1.06] text-[var(--ink)] ${
+            className={
               lang === 'ar'
-                ? 'text-4xl font-bold sm:text-5xl'
-                : 'font-serif text-5xl sm:text-6xl lg:text-[4.15rem]'
-            }`}
+                ? 'text-4xl font-bold leading-[1.12] text-[var(--ink)] sm:text-5xl'
+                : 'font-serif text-5xl leading-[0.94] tracking-[-0.035em] text-[var(--ink)] sm:text-6xl lg:text-[4.85rem]'
+            }
           >
-            {SITE_COPY.hero.title[lang]}
+            {lang === 'ar' ? (
+              <>
+                <span className="block">شوف الحقيقة</span>
+                <span className="block text-[var(--accent)]">ورا الدخان.</span>
+              </>
+            ) : (
+              <>
+                <span className="block">See through</span>
+                <span className="block italic text-[var(--accent)]">the smoke.</span>
+              </>
+            )}
           </h1>
 
           <p className="mt-5 max-w-md text-lg leading-relaxed text-[var(--ink-secondary)]">
@@ -80,7 +90,7 @@ export function HeroStage({ lang }: HeroStageProps) {
                   className="surface-lift absolute inset-0 flex items-center justify-center"
                 >
                   <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] shadow-md">
-                    <Play className="ml-0.5 h-6 w-6 fill-current" />
+                    <Play className="ms-0.5 h-6 w-6 fill-current" />
                   </span>
                 </button>
               </div>

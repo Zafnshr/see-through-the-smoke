@@ -1,3 +1,4 @@
+import { Users } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { SITE_COPY, type Lang } from '../data/content';
 
@@ -10,13 +11,13 @@ interface NavbarProps {
 export function Navbar({ lang, onToggleLang, onOpenSources }: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--bg-header)]">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-10">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-10">
         <a
           href="#top"
-          className="inline-flex min-w-0 shrink items-center gap-2 whitespace-nowrap text-[15px] font-bold text-[var(--ink)] hover:opacity-75 sm:gap-2.5 sm:text-xl"
+          className="inline-flex min-w-0 shrink items-center gap-1.5 whitespace-nowrap text-[14px] font-bold text-[var(--ink)] hover:opacity-75 sm:gap-3 sm:text-xl"
         >
-          <BrandLogo className="h-8 w-8 shrink-0 sm:h-10 sm:w-10" />
-          <span className={lang === 'ar' ? '' : 'font-serif text-[17px] sm:text-2xl font-normal'}>
+          <BrandLogo className="h-7 w-7 shrink-0 sm:h-10 sm:w-10" />
+          <span className={lang === 'ar' ? 'text-[15px] sm:text-xl' : 'font-serif text-[16px] font-normal sm:text-2xl'}>
             {SITE_COPY.brandLong[lang]}
           </span>
         </a>
@@ -39,19 +40,44 @@ export function Navbar({ lang, onToggleLang, onOpenSources }: NavbarProps) {
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <button
             type="button"
+            dir="ltr"
+            role="switch"
+            aria-checked={lang === 'ar'}
             onClick={onToggleLang}
             aria-label="Switch language between English and Arabic"
-            className="surface-lift inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--ink)] sm:px-4 sm:text-sm"
+            className="relative inline-grid grid-cols-2 items-center whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--surface-soft)] p-0.5 select-none"
           >
-            {lang === 'en' ? 'عربي' : 'English'}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0.5 start-0.5 w-[calc(50%-2px)] rounded-full bg-[var(--ink)] shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              style={{
+                transform: lang === 'ar' ? 'translateX(100%)' : 'translateX(0%)',
+              }}
+            />
+            <span
+              className={`relative z-10 px-2 py-1 text-center text-[11px] font-semibold transition-colors duration-200 sm:px-3 sm:text-xs ${
+                lang === 'en' ? 'text-white' : 'text-[var(--ink-secondary)]'
+              }`}
+            >
+              EN
+            </span>
+            <span
+              className={`relative z-10 px-2 py-1 text-center text-[11px] font-semibold transition-colors duration-200 sm:px-3 sm:text-xs ${
+                lang === 'ar' ? 'text-white' : 'text-[var(--ink-secondary)]'
+              }`}
+            >
+              عربي
+            </span>
           </button>
 
           <button
             type="button"
             onClick={onOpenSources}
-            className="surface-lift shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] sm:px-3.5 sm:text-sm"
+            className="surface-lift inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ink)] transition-colors duration-200 hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-white sm:px-4 sm:py-1.5 sm:text-sm"
           >
-            {SITE_COPY.sourcesBtn[lang]}
+            <Users className="hidden h-3.5 w-3.5 shrink-0 sm:block" />
+            <span className="sm:hidden">{SITE_COPY.sourcesBtnShort[lang]}</span>
+            <span className="hidden sm:inline">{SITE_COPY.sourcesBtn[lang]}</span>
           </button>
         </div>
       </div>
