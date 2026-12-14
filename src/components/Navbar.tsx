@@ -15,7 +15,7 @@ export function Navbar({ lang, onToggleLang, onOpenSources }: NavbarProps) {
           href="#top"
           className="inline-flex min-w-0 shrink items-center gap-2 whitespace-nowrap text-[15px] font-bold text-[var(--ink)] hover:opacity-75 sm:gap-2.5 sm:text-xl"
         >
-          <BrandLogo className="h-5 w-5 shrink-0 sm:h-7 sm:w-7" />
+          <BrandLogo className="h-8 w-8 shrink-0 sm:h-10 sm:w-10" />
           <span className={lang === 'ar' ? '' : 'font-serif text-[17px] sm:text-2xl font-normal'}>
             {SITE_COPY.brandLong[lang]}
           </span>

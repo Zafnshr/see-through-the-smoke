@@ -92,7 +92,7 @@ export function PosterGallery({ lang }: PosterGalleryProps) {
 
         <footer className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-[var(--line)] pt-10">
           <div className="flex items-start gap-3">
-            <BrandLogo className="mt-1 h-7 w-7 shrink-0 text-[var(--ink)]" />
+            <BrandLogo className="h-11 w-11 shrink-0 text-[var(--ink)]" />
             <div>
               <p
                 className={`text-xl text-[var(--ink)] sm:text-2xl ${

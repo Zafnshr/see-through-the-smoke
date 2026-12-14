@@ -138,21 +138,34 @@ export function DisguiseSpotlight({ lang }: DisguiseSpotlightProps) {
                 style={{ transform: `scaleX(${progressPct / 100})` }}
               />
             </div>
-            <div className="relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--bg)] aspect-video">
-              <img
-                src={current.surfaceImage}
-                alt={current.surfaceAlt[lang]}
-                className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${
-                  lens === 'illusion' ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-              <img
-                src={current.realImage}
-                alt={current.realAlt[lang]}
-                className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${
-                  lens === 'reality' ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
+            <div className="relative aspect-video overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--bg)]">
+              {SPOTLIGHT_ITEMS.map((item, i) => {
+                const isActiveItem = i === idx;
+                return (
+                  <div key={item.id} className="contents">
+                    <img
+                      src={item.surfaceImage}
+                      alt={isActiveItem ? item.surfaceAlt[lang] : ''}
+                      loading="eager"
+                      decoding="sync"
+                      aria-hidden={!isActiveItem || lens !== 'illusion'}
+                      className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-200 ${
+                        isActiveItem && lens === 'illusion' ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                    <img
+                      src={item.realImage}
+                      alt={isActiveItem ? item.realAlt[lang] : ''}
+                      loading="eager"
+                      decoding="sync"
+                      aria-hidden={!isActiveItem || lens !== 'reality'}
+                      className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-200 ${
+                        isActiveItem && lens === 'reality' ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
