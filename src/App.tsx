@@ -44,67 +44,94 @@ export default function App() {
           trigger: rootRef.current,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.25,
+          scrub: 0.2,
         },
       });
 
       gsap.to('.hero-parallax', {
-        y: 28,
-        scale: 1.03,
+        y: 36,
+        scale: 1.035,
         ease: 'none',
         scrollTrigger: {
           trigger: '#top',
           start: 'top top',
           end: 'bottom top',
-          scrub: 0.7,
+          scrub: 0.75,
         },
       });
 
       gsap.fromTo(
         '.spotlight-media-stage',
-        { y: -14 },
+        { y: -18, scale: 0.985 },
         {
-          y: 14,
+          y: 18,
+          scale: 1.015,
           ease: 'none',
           scrollTrigger: {
             trigger: '#truths',
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.7,
+            scrub: 0.75,
           },
         }
       );
 
       gsap.utils.toArray<HTMLElement>('.reveal-section').forEach((sec) => {
-        gsap.from(sec, {
-          y: 48,
-          opacity: 0.15,
-          duration: 0.75,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: sec,
-            start: 'top 86%',
-            once: true,
-          },
-        });
+        gsap.fromTo(
+          sec,
+          { y: 52, opacity: 0.12, scale: 0.985 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.78,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: sec,
+              start: 'top 90%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        const heading = sec.querySelector('h2');
+        if (heading) {
+          gsap.fromTo(
+            heading,
+            { y: 26, opacity: 0.2 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.68,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: sec,
+                start: 'top 90%',
+                toggleActions: 'play none none reverse',
+              },
+            }
+          );
+        }
       });
 
       gsap.utils.toArray<HTMLElement>('.poster-card').forEach((card, i) => {
-        gsap.from(card, {
-          y: 44,
-          opacity: 0.15,
-          scale: 0.96,
-          duration: 0.7,
-          delay: window.innerWidth >= 640 ? (i % 4) * 0.06 : 0,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 90%',
-            once: true,
-          },
-        });
+        gsap.fromTo(
+          card,
+          { y: 50, opacity: 0.12, scale: 0.94 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.72,
+            delay: window.innerWidth >= 640 ? (i % 4) * 0.06 : 0,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 92%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
       });
     }, rootRef);
 
