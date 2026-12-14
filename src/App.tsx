@@ -11,6 +11,7 @@ import { SourcesModal } from './components/SourcesModal';
 import type { Lang } from './data/content';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('en');
@@ -48,43 +49,62 @@ export default function App() {
       });
 
       gsap.to('.hero-parallax', {
-        y: 32,
+        y: 28,
         scale: 1.03,
         ease: 'none',
         scrollTrigger: {
           trigger: '#top',
           start: 'top top',
           end: 'bottom top',
-          scrub: 0.8,
+          scrub: 0.7,
         },
       });
 
+      gsap.fromTo(
+        '.spotlight-media-stage',
+        { y: -14 },
+        {
+          y: 14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#truths',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.7,
+          },
+        }
+      );
+
       gsap.utils.toArray<HTMLElement>('.reveal-section').forEach((sec) => {
         gsap.from(sec, {
-          y: 30,
-          scale: 0.99,
-          duration: 0.78,
+          y: 48,
+          opacity: 0.15,
+          duration: 0.75,
           ease: 'power3.out',
-          clearProps: 'transform',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: sec,
-            start: 'top 88%',
+            start: 'top 86%',
             once: true,
           },
         });
       });
 
-      gsap.from('.poster-card', {
-        y: 26,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: '#posters',
-          start: 'top 86%',
-          once: true,
-        },
+      gsap.utils.toArray<HTMLElement>('.poster-card').forEach((card, i) => {
+        gsap.from(card, {
+          y: 44,
+          opacity: 0.15,
+          scale: 0.96,
+          duration: 0.7,
+          delay: window.innerWidth >= 640 ? (i % 4) * 0.06 : 0,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 90%',
+            once: true,
+          },
+        });
       });
     }, rootRef);
 

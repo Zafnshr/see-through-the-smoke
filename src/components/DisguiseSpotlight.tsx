@@ -138,7 +138,7 @@ export function DisguiseSpotlight({ lang }: DisguiseSpotlightProps) {
                 style={{ transform: `scaleX(${progressPct / 100})` }}
               />
             </div>
-            <div className="relative aspect-video overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--bg)]">
+            <div className="spotlight-media-stage relative aspect-video overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--bg)]">
               {SPOTLIGHT_ITEMS.map((item, i) => {
                 const isActiveItem = i === idx;
                 return (
