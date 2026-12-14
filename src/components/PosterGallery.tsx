@@ -46,7 +46,7 @@ export function PosterGallery({ lang }: PosterGalleryProps) {
 
         <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
           {activePosters.map((poster) => (
-            <article key={poster.id} className="group flex flex-col">
+            <article key={poster.id} className="poster-card group flex flex-col">
               <div className="surface-lift relative overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--surface)]">
                 <img
                   src={poster.image}

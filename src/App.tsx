@@ -20,6 +20,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    ScrollTrigger.refresh();
   }, [lang]);
 
   useEffect(() => {
@@ -35,29 +36,55 @@ export default function App() {
         clearProps: 'transform',
       });
 
+      gsap.to('.scroll-progress-bar', {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.25,
+        },
+      });
+
       gsap.to('.hero-parallax', {
-        y: 22,
+        y: 32,
+        scale: 1.03,
         ease: 'none',
         scrollTrigger: {
           trigger: '#top',
           start: 'top top',
           end: 'bottom top',
-          scrub: 0.6,
+          scrub: 0.8,
         },
       });
 
       gsap.utils.toArray<HTMLElement>('.reveal-section').forEach((sec) => {
         gsap.from(sec, {
-          y: 20,
-          duration: 0.65,
-          ease: 'power2.out',
+          y: 30,
+          scale: 0.99,
+          duration: 0.78,
+          ease: 'power3.out',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: sec,
-            start: 'top 92%',
+            start: 'top 88%',
             once: true,
           },
         });
+      });
+
+      gsap.from('.poster-card', {
+        y: 26,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '#posters',
+          start: 'top 86%',
+          once: true,
+        },
       });
     }, rootRef);
 

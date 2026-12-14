@@ -81,6 +81,11 @@ export function Navbar({ lang, onToggleLang, onOpenSources }: NavbarProps) {
           </button>
         </div>
       </div>
+      <div
+        aria-hidden="true"
+        className="scroll-progress-bar pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[var(--accent)] rtl:origin-right"
+        style={{ transform: 'scaleX(0)' }}
+      />
     </header>
   );
 }
