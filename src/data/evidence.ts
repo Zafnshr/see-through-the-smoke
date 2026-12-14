@@ -31,8 +31,8 @@ export const GROUP_ROSTER: GroupMember[] = [
   { id: '2520110032', name: 'Omar Mostafa Ismail Radwan Aleraky', roleEn: 'Plain-Language Fact QA', roleAr: 'مراجعة الدقة العلمية المبسطة' },
   { id: '2520110033', name: 'Abdelrahman Hani Zakaria Gomaa Elsayid', roleEn: 'Bilingual Web & Cinema Lead', roleAr: 'تصميم المنصة التفاعلية والفيديو' },
   { id: '2520110035', name: 'Montaha Mazhar Fayez Abdelwahab', roleEn: 'Egyptian Public Copy & Family Air', roleAr: 'المحتوى المصري وصحة الأسرة' },
-  { id: '2520110036', name: 'Youssef Waleed Elsaeed Attia Ibrahim', roleEn: 'Vector Illustration & Drag Stage', roleAr: 'الرسوم التوضيحية والمقارنة التفاعلية' },
-  { id: '2520110037', name: 'Ali Mohamed Idris Mohamed Abdelkarim', roleEn: 'Campaign Posters & Executive PDF', roleAr: 'البوسترات المطبوعة والملف التنفيذي' },
+  { id: '2520110036', name: 'Youssef Waleed Elsaeed Attia Ibrahim', roleEn: 'Interactive Comparison & Visual QA', roleAr: 'المقارنة التفاعلية ومراجعة الصور' },
+  { id: '2520110037', name: 'Ali Mohamed Idris Mohamed Abdelkarim', roleEn: 'Campaign Posters & Print Layout', roleAr: 'البوسترات المطبوعة وتصميم الطباعة' },
   { id: '2520110038', name: 'Arwa Magdy Fikry Abdelsameaa Shatla', roleEn: 'Egypt Youth Facts & Recovery Clock', roleAr: 'ساعة التعافي وحقائق الشباب' },
 ];
 
@@ -46,8 +46,8 @@ export const CLAIM_BOUNDARIES: ClaimBoundary[] = [
   {
     topicEn: 'Vapes and E-Cigarettes',
     topicAr: 'الفيب والسجائر الإلكترونية',
-    plainTruthEn: 'Vapes produce heated fine droplets with nicotine and trace irritants. They burn less tar than cigarettes, yet they are never harmless water vapor.',
-    plainTruthAr: 'الفيب بيطلع رذاذ متسخّن فيه نيكوتين وكيماويات دقيقة. أيوه أقل قطرانا من السجاير، بس مستحيل يكون بخار مية آمن.',
+    plainTruthEn: 'Heated metal coils turn e-liquid into an ultra-fine aerosol with nicotine salts, chemical irritants, and trace coil metals — never harmless water vapor, and risky for brains still wiring through age 25.',
+    plainTruthAr: 'الملف المعدني السخن بيحوّل سائل الفيب لرذاذ دقيق فيه أملاح نيكوتين ومواد مهيجة ومعادن دقيقة — مش بخار مية آمن، وبيأثر على مخ الشباب اللي بيكتمل لحد ٢٥ سنة.',
   },
   {
     topicEn: 'Shisha / Waterpipe',

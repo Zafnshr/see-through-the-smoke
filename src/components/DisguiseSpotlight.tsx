@@ -138,12 +138,20 @@ export function DisguiseSpotlight({ lang }: DisguiseSpotlightProps) {
                 style={{ transform: `scaleX(${progressPct / 100})` }}
               />
             </div>
-            <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--bg)]">
+            <div className="relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--bg)] aspect-video">
               <img
-                key={current.image}
-                src={current.image}
-                alt={current.alt[lang]}
-                className="spot-animate aspect-video w-full object-cover object-center"
+                src={current.surfaceImage}
+                alt={current.surfaceAlt[lang]}
+                className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${
+                  lens === 'illusion' ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+              <img
+                src={current.realImage}
+                alt={current.realAlt[lang]}
+                className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${
+                  lens === 'reality' ? 'opacity-100' : 'opacity-0'
+                }`}
               />
             </div>
           </div>

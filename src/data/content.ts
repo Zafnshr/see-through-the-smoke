@@ -108,8 +108,10 @@ export interface SpotlightItem {
   realitySummary: BiText;
   metricValue: BiText;
   metricCaption: BiText;
-  image: string;
-  alt: BiText;
+  surfaceImage: string;
+  realImage: string;
+  surfaceAlt: BiText;
+  realAlt: BiText;
 }
 
 export const SPOTLIGHT_ITEMS: SpotlightItem[] = [
@@ -118,7 +120,7 @@ export const SPOTLIGHT_ITEMS: SpotlightItem[] = [
     tab: { en: 'Cigarettes', ar: 'السجاير' },
     headline: { en: 'Burned smoke hurts. Nicotine hooks.', ar: 'الدخان المحروق بيأذي، والنيكوتين بيشدّك.' },
     illusionSummary: {
-      en: 'A slim paper stick feels like a quick five-minute pause between tasks.',
+      en: 'A slim paper stick looks calm and feels like a five-minute pause between tasks.',
       ar: 'سيجارة خفيفة بتبان وكأنها استراحة سريعة لمدة خمس دقايق.',
     },
     realitySummary: {
@@ -127,8 +129,10 @@ export const SPOTLIGHT_ITEMS: SpotlightItem[] = [
     },
     metricValue: { en: '7,000+', ar: '٧٬٠٠٠+' },
     metricCaption: { en: 'Chemicals released by burning tobacco smoke', ar: 'مادة كيماوية في دخان التبغ المحروق' },
-    image: '/art/disguise-cigarette.png',
-    alt: { en: 'Cigarette resting on warm stone with thin smoke plume', ar: 'سيجارة على حجر دافئ يتصاعد منها الدخان' },
+    surfaceImage: '/art/cigarette-surface.png',
+    realImage: '/art/cigarette-real.png',
+    surfaceAlt: { en: 'Clean unlit cigarette beside morning coffee cup on warm stone', ar: 'سيجارة غير مشعلة بجانب فنجان قهوة على رخام دافئ' },
+    realAlt: { en: 'Burning cigarette with glowing ember and heavy smoke cloud in sunlight', ar: 'سيجارة مشتعلة يتصاعد منها دخان كثيف في ضوء الشمس' },
   },
   {
     id: 'shisha',
@@ -144,25 +148,29 @@ export const SPOTLIGHT_ITEMS: SpotlightItem[] = [
     },
     metricValue: { en: '60 min', ar: '٦٠ دقيقة' },
     metricCaption: { en: 'Typical duration of one charcoal waterpipe sitting', ar: 'متوسط وقت جلسة حجر الشيشة الواحد' },
-    image: '/art/disguise-shisha.png',
-    alt: { en: 'Crystal blue shisha water chamber with smoke cutting straight upward', ar: 'قاعدة شيشة زجاجية بمية زرقاء يمر عبرها الدخان' },
+    surfaceImage: '/art/shisha-surface.png',
+    realImage: '/art/shisha-real.png',
+    surfaceAlt: { en: 'Traditional Egyptian brass and blue-glass shisha unlit beside mint tea on sunny cafe table', ar: 'شيشة مصرية نحاس وزجاج أزرق نظيفة قبل الإشعال' },
+    realAlt: { en: 'Egyptian brass and blue-glass shisha with glowing red charcoal cubes and thick smoke', ar: 'شيشة مصرية مشتعلة بفحم أحمر متوهج ودخان كثيف' },
   },
   {
     id: 'vape',
     tab: { en: 'Vapes', ar: 'الفيب' },
-    headline: { en: 'Sweet mist, not harmless water steam.', ar: 'طعم فاكهة، بس مش بخار مية.' },
+    headline: { en: 'Sweet flavor, real chemical aerosol.', ar: 'طعم فاكهة، لكن رذاذ كيماوي حقيقي.' },
     illusionSummary: {
-      en: 'Colorful pastel pods leave no ash and smell like mango or mint instead of burnt paper.',
-      ar: 'أجهزة بألوان هادية من غير رماد وريحتها مانجو ونعناع بدل ريحة الدخان المعتادة.',
+      en: 'Sleek pastel pods leave no ash and smell like mango or mint, making hits feel like clean mist.',
+      ar: 'أجهزة بألوان هادية من غير رماد وريحتها مانجو ونعناع تبان كأنها بخار ناعم.',
     },
     realitySummary: {
-      en: 'Vapes produce fewer burnt tar chemicals than cigarettes, yet heated pods turn flavored liquid into fine chemical droplets and fast-hook nicotine.',
-      ar: 'الفيب أقل قطرانا من السجاير، لكن السائل المسخّن بيتحوّل لرذاذ كيماويات دقيقة ونيكوتين سريع الإدمان.',
+      en: 'Vapes produce fewer burned tar toxins than cigarettes, yet a heated metal coil turns e-liquid into an ultra-fine aerosol carrying nicotine salts, chemical irritants, and trace metals — especially risky for brains still wiring through age 25.',
+      ar: 'الفيب أقل قطران من السجاير، لكن الملف المعدني السخن بيحوّل السائل لرذاذ كيماوي فائق الدقة فيه أملاح نيكوتين ومواد مهيجة ومعادن دقيقة — وخطره أكبر على مخ الشباب اللي لسه بيكتمل لحد سن ٢٥.',
     },
-    metricValue: { en: 'Oily mist', ar: 'رذاذ دقيق' },
-    metricCaption: { en: 'Heated fine droplets, never clean water vapor', ar: 'قطرات مسخّنة ومش بخار مية نقي' },
-    image: '/art/disguise-vape.png',
-    alt: { en: 'Pastel e-cigarette pod releasing sunlit micro-droplets', ar: 'جهاز فيب يخرج منه رذاذ دقيق في الضوء' },
+    metricValue: { en: 'Aerosol', ar: 'رذاذ دقيق' },
+    metricCaption: { en: 'Heated coil mist with nicotine & trace metals, never water vapor', ar: 'سائل مسخن يحمل نيكوتين ومعادن دقيقة — مش بخار مية' },
+    surfaceImage: '/art/vape-surface.png',
+    realImage: '/art/vape-real.png',
+    surfaceAlt: { en: 'Modern sleek brushed-metal pod vape beside fresh mango and mint on bright alabaster', ar: 'جهاز فيب حديث بجانب شرائح مانجو ونعناع على حجر أبيض' },
+    realAlt: { en: 'Pod vape firing dense backlit ultra-fine chemical aerosol particles in side light', ar: 'جهاز فيب يطلق سحابة كثيفة من الرذاذ الدقيق في الإضاءة الجانبية' },
   },
   {
     id: 'home',
@@ -178,8 +186,10 @@ export const SPOTLIGHT_ITEMS: SpotlightItem[] = [
     },
     metricValue: { en: '100%', ar: '١٠٠٪' },
     metricCaption: { en: 'Clean indoor air standard required to protect children', ar: 'نسبة الهوا النضيف المطلوبة لحماية الأطفال والحوامل' },
-    image: '/art/disguise-home.png',
-    alt: { en: 'Sunlit living room window beside child wooden toy car', ar: 'شباك شقة شمسية جنب لعبة أطفال خشبية' },
+    surfaceImage: '/art/home-surface.png',
+    realImage: '/art/home-real.png',
+    surfaceAlt: { en: 'Sunlit Cairo living room with fresh clear air and wooden toy car', ar: 'صالة بيت مصرية مضيئة بهواء نقي ولعبة أطفال خشبية' },
+    realAlt: { en: 'Same living room with cracked balcony window pulling cigarette smoke inward over sofa and toy', ar: 'نفس الصالة مع تسلل الدخان من الشباك فوق الكنب ولعبة الأطفال' },
   },
 ];
 
@@ -209,13 +219,13 @@ export const MYTH_CARDS: MythCard[] = [
     id: 'm2',
     context: { en: 'Flavored pods', ar: 'أجهزة الفيب' },
     claim: {
-      en: '"Vapes burn less paper tar than cigarettes, yet their clouds are still chemical mist and not water vapor."',
-      ar: '"الفيب مفهوش حرق ورق وقطران السجاير، لكنه برضه رذاذ كيماويات ونيكوتين مش بخار مية."',
+      en: '"Vapes skip burning paper tar, yet heated coils still send ultra-fine chemical aerosol and trace metals into lungs."',
+      ar: '"الفيب مفهوش حرق ورق وقطران السجاير، لكن الملف السخن بيبعت رذاذ كيماوي ومعادن دقيقة للرئة."',
     },
     isFact: true,
     answer: {
-      en: 'Accurate distinction: separate from cigarettes in tar load, yet never harmless steam.',
-      ar: 'معلومة دقيقة: مختلف عن حرق السجاير، بس برضه مش بخار مية آمن.',
+      en: 'True: fewer burned toxins than cigarettes, yet never harmless steam — and high nicotine hooks young brains up to age 25.',
+      ar: 'صحيح: سموم حرق أقل من السجاير، لكنه مش بخار مية آمن وبيثبت الإدمان بسرعة.',
     },
   },
   {
@@ -292,7 +302,7 @@ export interface PosterItem {
 export const POSTERS: PosterItem[] = [
   { id: 'poster-cigarettes-en', lang: 'en', title: 'Burned smoke hurts.', caption: 'Separating nicotine addiction from burned smoke harm.', image: '/posters/poster-cigarettes-en.png' },
   { id: 'poster-shisha-en', lang: 'en', title: 'Cool water is never a filter.', caption: 'Charcoal carbon monoxide bypasses blue shisha glass.', image: '/posters/poster-shisha-en.png' },
-  { id: 'poster-vape-en', lang: 'en', title: 'Sweet mist, not water steam.', caption: 'Fruit pods heat liquid droplets with addictive nicotine.', image: '/posters/poster-vape-en.png' },
+  { id: 'poster-vape-en', lang: 'en', title: 'Not water vapor.', caption: 'Heated pods deliver nicotine salts, chemical aerosol, and trace metals.', image: '/posters/poster-vape-en.png' },
   { id: 'poster-home-en', lang: 'en', title: 'Open windows never clear the room.', caption: 'Keeping every indoor room 100% smoke-free for family.', image: '/posters/poster-home-en.png' },
   { id: 'poster-cigarettes-ar', lang: 'ar', title: 'الدخان المحروق بيأذي.', caption: 'النيكوتين يسبب التعود، والحرق بيبعت السموم للرئة.', image: '/posters/poster-cigarettes-ar.png' },
   { id: 'poster-shisha-ar', lang: 'ar', title: 'مية الشيشة بتبرّد بس.', caption: 'الفحم المولّع بيبعت أول أكسيد الكربون مباشرة للدم.', image: '/posters/poster-shisha-ar.png' },
