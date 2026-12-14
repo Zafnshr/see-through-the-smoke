@@ -1,105 +1,85 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import type { AudienceMode, Lang } from './data/types';
-import { COURSE_META } from './data/evidence';
 import { Navbar } from './components/Navbar';
-import { FloatingModePill } from './components/FloatingModePill';
-import { HeroSection } from './components/HeroSection';
-import { XRayLensSection } from './components/XRayLensSection';
-import { ExposureLabSection } from './components/ExposureLabSection';
-import { RebuildLungPuzzle } from './components/RebuildLungPuzzle';
-import { RecoveryTimeline } from './components/RecoveryTimeline';
-import { PosterKitSection } from './components/PosterKitSection';
-import { ExecutivePdfSection } from './components/ExecutivePdfSection';
-import { EvidenceDrawer } from './components/EvidenceDrawer';
-import { PrintableExecutive, PrintablePoster } from './components/PrintableViews';
+import { HeroCinema } from './components/HeroCinema';
+import { DisguisesSection } from './components/DisguisesSection';
+import { ImpactCalculator } from './components/ImpactCalculator';
+import { RecoveryAndMyths } from './components/RecoveryAndMyths';
+import { PosterGallery } from './components/PosterGallery';
+import { SourcesModal } from './components/SourcesModal';
+import { PrintableExecutiveView } from './components/PrintableViews';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const DEFAULT_PUBLIC_URL = 'https://see-through-the-smoke.vercel.app';
+export default function App() {
+  const [sourcesOpen, setSourcesOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
 
-export function App() {
-  const [lang, setLang] = useState<Lang>('en');
-  const [mode, setMode] = useState<AudienceMode>('public');
-  const [evidenceOpen, setEvidenceOpen] = useState(false);
-
-  const printParam =
-    typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('print') : null;
-
-  const liveUrl =
-    typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1'
-      ? window.location.origin
-      : DEFAULT_PUBLIC_URL;
+  const printMode =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('print')
+      : null;
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  }, [lang]);
+    if (printMode) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
 
-  useEffect(() => {
-    if (printParam) return;
     const ctx = gsap.context(() => {
+      gsap.from('.hero-stagger', {
+        y: 20,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform',
+      });
+
+      gsap.to('.hero-parallax', {
+        y: 22,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#top',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
+      });
+
       gsap.utils.toArray<HTMLElement>('.reveal-section').forEach((sec) => {
         gsap.from(sec, {
-          y: 28,
-          opacity: 0,
-          duration: 0.7,
-          ease: 'power3.out',
+          y: 22,
+          duration: 0.65,
+          ease: 'power2.out',
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: sec,
-            start: 'top 84%',
+            start: 'top 90%',
             once: true,
           },
         });
       });
-    });
-    return () => ctx.revert();
-  }, [printParam]);
+    }, rootRef);
 
-  if (printParam === 'executive') {
-    return <PrintableExecutive liveUrl={liveUrl} />;
-  }
-  if (printParam && printParam.startsWith('poster-')) {
-    return <PrintablePoster posterId={printParam} liveUrl={liveUrl} />;
+    return () => ctx.revert();
+  }, [printMode]);
+
+  if (printMode === 'executive') {
+    return <PrintableExecutiveView />;
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] pb-24 text-[#111318]">
-      <Navbar lang={lang} mode={mode} onOpenEvidence={() => setEvidenceOpen(true)} />
-
+    <div ref={rootRef} className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+      <Navbar onOpenSources={() => setSourcesOpen(true)} />
       <main>
-        <HeroSection lang={lang} mode={mode} />
-        <XRayLensSection lang={lang} mode={mode} />
-        <ExposureLabSection lang={lang} mode={mode} />
-        <RebuildLungPuzzle lang={lang} mode={mode} />
-        <RecoveryTimeline lang={lang} mode={mode} />
-        <PosterKitSection lang={lang} liveUrl={liveUrl} />
-        <ExecutivePdfSection lang={lang} liveUrl={liveUrl} />
+        <HeroCinema />
+        <DisguisesSection />
+        <ImpactCalculator />
+        <RecoveryAndMyths />
+        <PosterGallery />
       </main>
-
-      <footer className="border-t border-black/[0.06] py-10 text-center text-xs text-[#525866]">
-        <div className="mx-auto max-w-5xl px-5">
-          <p className="font-semibold text-[#111318]">
-            {lang === 'en' ? COURSE_META.universityEn : COURSE_META.universityAr} ·{' '}
-            {lang === 'en' ? COURSE_META.groupLabelEn : COURSE_META.groupLabelAr}
-          </p>
-          <p className="mt-1">
-            {lang === 'en' ? COURSE_META.coordinatorEn : COURSE_META.coordinatorAr}
-          </p>
-        </div>
-      </footer>
-
-      <FloatingModePill
-        lang={lang}
-        mode={mode}
-        onSetMode={setMode}
-        onToggleLang={() => setLang((l) => (l === 'en' ? 'ar' : 'en'))}
-      />
-
-      <EvidenceDrawer open={evidenceOpen} lang={lang} onClose={() => setEvidenceOpen(false)} />
+      <SourcesModal open={sourcesOpen} onClose={() => setSourcesOpen(false)} />
     </div>
   );
 }
-
-export default App;

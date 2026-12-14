@@ -1,72 +1,60 @@
 export interface GroupMember {
   id: string;
   name: string;
-  roleEn: string;
-  roleAr: string;
+  role: string;
 }
 
 export interface ClaimBoundary {
   topic: string;
-  accurateFramingEn: string;
-  avoidEn: string;
-  accurateFramingAr: string;
+  plainTruth: string;
+  neverClaim: string;
 }
 
 export const COURSE_META = {
-  universityEn: 'Ain Shams National University (NASU) — Faculty of Medicine',
-  universityAr: 'جامعة عين شمس الأهلية — كلية الطب البشري',
-  moduleEn: 'Respiratory System Module (RS) — Smoking Awareness Assignment',
-  moduleAr: 'موديول الجهاز التنفسي — مشروع التوعية بمخاطر التدخين',
-  coordinatorEn: 'Dr. Esraa Mostafa Elnahas (Lecturer of Pharmacology & RS Module Coordinator)',
-  coordinatorAr: 'د. إسراء مصطفى النحاس (مدرس الفارماكولوجي ومنسق موديول الجهاز التنفسي)',
-  sessionEn: 'Recognition Session: Dr. Nayera — Tuesday, December 29, 2026',
-  sessionAr: 'جلسة التكريم: د. نيرة — الثلاثاء ٢٩ ديسمبر ٢٠٢٦',
-  deadlineEn: 'Submission Deadline: Thursday, December 17, 2026 (11:59 PM)',
-  deadlineAr: 'آخر موعد للتسليم: الخميس ١٧ ديسمبر ٢٠٢٦ (١١:٥٩ مساءً)',
-  groupLabelEn: 'Group 2 · Subgroup 6',
-  groupLabelAr: 'المجموعة ٢ · المجموعة الفرعية ٦',
+  university: 'Ain Shams National University (NASU) — Faculty of Medicine',
+  module: 'Respiratory System Module — Public Smoking Awareness Assignment',
+  coordinator: 'Dr. Esraa Mostafa Elnahas (Lecturer of Pharmacology & Module Coordinator)',
+  recognition: 'Recognition Session: Dr. Nayera — Tuesday, December 29, 2026',
+  deadline: 'Submission Deadline: Thursday, December 17, 2026 (11:59 PM)',
+  groupLabel: 'Group 2, Subgroup 6',
+  siteUrl: 'https://see-through-the-smoke.vercel.app',
 };
 
 export const GROUP_ROSTER: GroupMember[] = [
-  { id: '2520110031', name: 'John Farag Rashad Aziz Farag', roleEn: 'Scientific Lead & Dossier', roleAr: 'القيادة العلمية والملف البحثي' },
-  { id: '2520110032', name: 'Omar Mostafa Ismail Radwan Aleraky', roleEn: 'Medical Mechanisms & QA', roleAr: 'الآليات الطبية ومراجعة الدقة' },
-  { id: '2520110033', name: 'Abdelrahman Hani Zakaria Gomaa Elsayid', roleEn: 'Web Architecture & Hybrid Lead', roleAr: 'هندسة المنصة والنسخة التفاعلية' },
-  { id: '2520110035', name: 'Montaha Mazhar Fayez Abdelwahab', roleEn: 'Bilingual Copy & Maternal/Child Focus', roleAr: 'المحتوى الثنائي وصحة الأم والطفل' },
-  { id: '2520110036', name: 'Youssef Waleed Elsaeed Attia Ibrahim', roleEn: 'Interactive Anatomy & Visuals', roleAr: 'الرسوم التشريحية والتفاعلية' },
-  { id: '2520110037', name: 'Ali Mohamed Idris Mohamed Abdelkarim', roleEn: 'Poster Kit & Print Design', roleAr: 'تصميم البوسترات والملف التنفيذي' },
-  { id: '2520110038', name: 'Arwa Magdy Fikry Abdelsameaa Shatla', roleEn: 'Myth-Buster Puzzle & Pharmacology Review', roleAr: 'لغز تصحيح المفاهيم ومراجعة الفارماكولوجي' },
+  { id: '2520110031', name: 'John Farag Rashad Aziz Farag', role: 'Scientific Lead & Dossier' },
+  { id: '2520110032', name: 'Omar Mostafa Ismail Radwan Aleraky', role: 'Plain-Language Fact QA' },
+  { id: '2520110033', name: 'Abdelrahman Hani Zakaria Gomaa Elsayid', role: 'Platform & Cinema Architecture' },
+  { id: '2520110035', name: 'Montaha Mazhar Fayez Abdelwahab', role: 'Public Messaging & Family Air Safety' },
+  { id: '2520110036', name: 'Youssef Waleed Elsaeed Attia Ibrahim', role: 'Visual Art Direction & Storyboard' },
+  { id: '2520110037', name: 'Ali Mohamed Idris Mohamed Abdelkarim', role: 'Campaign Posters & Print Brief' },
+  { id: '2520110038', name: 'Arwa Magdy Fikry Abdelsameaa Shatla', role: 'Recovery Timeline & Youth Facts' },
 ];
 
 export const CLAIM_BOUNDARIES: ClaimBoundary[] = [
   {
-    topic: 'Nicotine vs. Carcinogens',
-    accurateFramingEn: 'Nicotine drives dependence via α4β2 nAChRs; combustion products (PAHs, nitrosamines, aldehydes) drive most carcinogenic & COPD burden.',
-    avoidEn: 'Saying "nicotine causes lung cancer."',
-    accurateFramingAr: 'النيكوتين هو سبب الإدمان عبر مستقبلات α4β2 nAChRs، بينما نواتج الاحتراق هي المصدر الأساسي للمواد المسرطنة وتدمير الشعب الهوائية.',
+    topic: 'Nicotine vs. Burned Smoke',
+    plainTruth: 'Nicotine is what keeps the brain hooked; burning tobacco releases tar and thousands of harmful smoke chemicals that injure airways and raise long-term disease risk.',
+    neverClaim: 'Never say "nicotine directly causes lung cancer."',
   },
   {
-    topic: 'E-Cigarettes / Vapes',
-    accurateFramingEn: 'Produces an aerosol (particles, nicotine, VOCs, trace metals depending on device/liquid)—NOT harmless water vapor. Long-term evidence is less mature than combustible tobacco.',
-    avoidEn: 'Calling vape aerosol "water vapor" OR declaring vaping equal in risk to cigarettes.',
-    accurateFramingAr: 'تنتج الفيب هباءً جوياً (aerosol) قد يحتوي على نيكوتين وجسيمات دقيقة ومركبات عضوية ومعادن—وليس بخار ماء آمناً، مع عدم مساواتها قطعياً بالسجائر.',
+    topic: 'Vapes and E-Cigarettes',
+    plainTruth: 'E-cigarettes heat flavored liquids into fine chemical droplets carrying nicotine and trace irritants. They are not harmless water vapor, even though they burn less tar than paper cigarettes.',
+    neverClaim: 'Never call vape clouds harmless water vapor, and never equate vaping one-to-one with burning cigarettes.',
   },
   {
     topic: 'Shisha / Waterpipe',
-    accurateFramingEn: 'Charcoal + tobacco heating produces high carbon monoxide (CO), nicotine, and toxic particulates; water does not filter out harmful gases or carcinogens.',
-    avoidEn: 'Implying water filtration makes shisha safe or gentler.',
-    accurateFramingAr: 'الفحم والتبغ في الشيشة ينتجان أول أكسيد الكربون بنسب مرتفعة، والماء لا يرشّح الغازات السامة أو المواد المسرطنة.',
+    plainTruth: 'Bubbling cools the smoke so the throat feels calm, while glowing charcoal still drives carbon monoxide and toxins into the lungs and bloodstream.',
+    neverClaim: 'Never suggest water filtration removes toxic gases or makes shisha gentle.',
   },
   {
-    topic: 'Egypt Surveillance (GYTS / EFHS)',
-    accurateFramingEn: 'WHO 2025 Egypt profile cites GYTS 2014 (13.6% tobacco use, ages 13–15) as historical data; UNICEF 2024 / EFHS 2021 reports 11.9% smoking & 99.0% risk awareness among never-married males 15–19.',
-    avoidEn: 'Presenting 2014 GYTS numbers as 2026 prevalence or generalizing male subgroup data to all Egyptian youth.',
-    accurateFramingAr: 'بيانات GYTS 2014 (13.6%) تاريخية ولا تُقدّم كإحصاء 2026، ونتائج EFHS 2021 تخص عينة الشباب غير المتزوجين (١٥–١٩ سنة) فقط.',
+    topic: 'Youth & Egypt Survey Numbers',
+    plainTruth: 'The WHO 2025 Egypt country profile cites 13.6% tobacco trial/use from the historical Global Youth Tobacco Survey (ages 13–15), alongside UNICEF 2024 / EFHS 2021 tracking youth risk awareness.',
+    neverClaim: 'Never present historical 2014 survey figures as brand-new 2026 national counts.',
   },
   {
-    topic: 'Passive Smoke, Pregnancy & Children',
-    accurateFramingEn: 'Secondhand smoke exposes non-smokers, fetuses, and children to CO and toxicants—increasing risk of low birth weight, airway hyperreactivity, and pediatric respiratory infections.',
-    avoidEn: 'Claiming outdoor or balcony smoking removes passive exposure.',
-    accurateFramingAr: 'التدخين السلبي يعرّض الحوامل والأطفال لأول أكسيد الكربون والسموم، مما يرفع خطر نقص وزن الوليد والتهابات الصدر لدى الأطفال.',
+    topic: 'Secondhand Smoke, Pregnancy & Kids',
+    plainTruth: 'Open windows and hallway fans leave smoke droplets clinging to fabrics and drifting through rooms. Only 100% smoke-free indoor air protects babies, children, and expecting mothers.',
+    neverClaim: 'Never claim smoking by an open window eliminates indoor household exposure.',
   },
 ];
 

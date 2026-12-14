@@ -1,50 +1,158 @@
+/* Hallmark · Gallery Alabaster · posture: restrained · nav: single-bar · footer: qr-colophon · hero: split-cinema */
 @import "tailwindcss";
+
+:root {
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --bg: #F6F6F4;
+  --bg-header: rgba(246, 246, 244, 0.94);
+  --surface: #FDFDFB;
+  --surface-print: #FDFDFB;
+  --surface-soft: #EFECE6;
+  --ink: #111315;
+  --ink-secondary: rgba(17, 19, 21, 0.74);
+  --ink-muted: rgba(17, 19, 21, 0.54);
+  --line: rgba(17, 19, 21, 0.11);
+  --accent: #0066FF;
+  --ember: #D93829;
+  --scrim: rgba(17, 19, 21, 0.68);
+  --hero-vignette: rgba(17, 19, 21, 0.28);
+  --thumb-shadow: rgba(17, 19, 21, 0.24);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+}
 
 @layer base {
   html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
     scroll-behavior: smooth;
-    background-color: #fafaf9;
-    color: #111318;
+    overflow-x: clip;
   }
 
   body {
-    background-color: #fafaf9;
-    color: #111318;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  html[dir='rtl'] body {
-    font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
-  }
-
-  h1, h2, h3, .font-display {
-    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
     letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
-  html[dir='rtl'] h1,
-  html[dir='rtl'] h2,
-  html[dir='rtl'] h3,
-  html[dir='rtl'] .font-display {
-    font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
-    letter-spacing: 0;
+  .font-mono {
+    font-family: var(--font-mono);
   }
 
-  .font-mono-data {
-    font-family: 'JetBrains Mono', monospace;
+  button, a, input, summary {
+    transition-property: transform, opacity, background-color, border-color, color;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  button:active, a:active {
+    transform: translateY(1px);
+  }
+
+  button:disabled, input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.surface-lift:hover {
+  border-color: var(--ink);
+  opacity: 0.92;
+}
+
+.track-glide {
+  transform-origin: left center;
+  transition-property: transform;
+  transition-duration: 420ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes breathDrift {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(12px, -6px, 0);
+  }
+}
+
+.breath-shimmer {
+  animation: breathDrift 9s ease-in-out infinite;
+}
+
+/* Tactile range input */
+input[type="range"].gallery-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+input[type="range"].gallery-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  box-shadow: 0 2px 10px var(--thumb-shadow);
+}
+
+input[type="range"].gallery-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  box-shadow: 0 2px 10px var(--thumb-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+  html, body {
+    background: var(--surface-print) !important;
+    color: var(--ink) !important;
+  }
   .no-print {
     display: none !important;
-  }
-  body {
-    background: #ffffff !important;
-    color: #111318 !important;
-  }
-  .print-page-break {
-    page-break-after: always;
-    break-after: page;
   }
 }
