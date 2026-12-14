@@ -1,24 +1,32 @@
-/* Hallmark · Gallery Alabaster · posture: restrained · nav: single-bar · footer: qr-colophon · hero: split-cinema */
+/* Hallmark · Hybrid Daylight Campaign · posture: committed · nav: bilingual-bar · footer: qr-colophon · hero: cinema-split */
 @import "tailwindcss";
 
 :root {
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --bg: #F6F6F4;
-  --bg-header: rgba(246, 246, 244, 0.94);
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-ar: 'Alexandria', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --bg: #F6F5F0;
+  --bg-header: rgba(246, 245, 240, 0.94);
   --surface: #FDFDFB;
+  --surface-tint: #EEF4FF;
+  --surface-coral: #FFF1F2;
+  --surface-teal: #ECFDF5;
+  --surface-amber: #FFFBEB;
   --surface-print: #FDFDFB;
-  --surface-soft: #EFECE6;
+
   --ink: #111315;
-  --ink-secondary: rgba(17, 19, 21, 0.74);
-  --ink-muted: rgba(17, 19, 21, 0.54);
+  --ink-secondary: rgba(17, 19, 21, 0.76);
+  --ink-muted: rgba(17, 19, 21, 0.56);
   --line: rgba(17, 19, 21, 0.11);
+
   --accent: #0066FF;
-  --ember: #D93829;
+  --crimson: #D92B3A;
+  --teal: #0D9488;
+  --amber: #D97706;
   --scrim: rgba(17, 19, 21, 0.68);
-  --hero-vignette: rgba(17, 19, 21, 0.28);
-  --thumb-shadow: rgba(17, 19, 21, 0.24);
+  --thumb-shadow: rgba(17, 19, 21, 0.22);
+
   --radius-lg: 24px;
   --radius-md: 16px;
 }
@@ -27,30 +35,39 @@
   html {
     background-color: var(--bg);
     color: var(--ink);
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
     scroll-behavior: smooth;
     overflow-x: clip;
+  }
+
+  html[lang="ar"] {
+    font-family: var(--font-ar);
   }
 
   body {
     margin: 0;
     background-color: var(--bg);
     color: var(--ink);
-    font-family: var(--font-sans);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, .font-serif {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-weight: 400;
     letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
-  .font-mono {
-    font-family: var(--font-mono);
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] .font-serif {
+    font-family: var(--font-ar);
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.24;
   }
 
   button, a, input, summary {
@@ -78,7 +95,7 @@
 
 .surface-lift:hover {
   border-color: var(--ink);
-  opacity: 0.92;
+  opacity: 0.94;
 }
 
 .track-glide {
@@ -88,27 +105,34 @@
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes breathDrift {
+html[dir="rtl"] .track-glide {
+  transform-origin: right center;
+}
+
+.ring-glide {
+  transition-property: stroke-dashoffset;
+  transition-duration: 550ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pulseFloat {
   0%, 100% {
-    opacity: 0.55;
     transform: translate3d(0, 0, 0);
   }
   50% {
-    opacity: 0.9;
-    transform: translate3d(12px, -6px, 0);
+    transform: translate3d(0, -6px, 0);
   }
 }
 
-.breath-shimmer {
-  animation: breathDrift 9s ease-in-out infinite;
+.breath-float {
+  animation: pulseFloat 5.5s ease-in-out infinite;
 }
 
-/* Tactile range input */
 input[type="range"].gallery-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 4px;
+  height: 5px;
   background: var(--line);
   border-radius: 999px;
   cursor: pointer;
@@ -117,8 +141,8 @@ input[type="range"].gallery-slider {
 input[type="range"].gallery-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 999px;
   background: var(--accent);
   border: 3px solid var(--surface);
@@ -126,8 +150,8 @@ input[type="range"].gallery-slider::-webkit-slider-thumb {
 }
 
 input[type="range"].gallery-slider::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 999px;
   background: var(--accent);
   border: 3px solid var(--surface);
@@ -146,7 +170,7 @@ input[type="range"].gallery-slider::-moz-range-thumb {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 14mm;
+    margin: 12mm;
   }
   html, body {
     background: var(--surface-print) !important;

@@ -1,60 +1,71 @@
 export interface GroupMember {
   id: string;
   name: string;
-  role: string;
+  roleEn: string;
+  roleAr: string;
 }
 
 export interface ClaimBoundary {
-  topic: string;
-  plainTruth: string;
-  neverClaim: string;
+  topicEn: string;
+  topicAr: string;
+  plainTruthEn: string;
+  plainTruthAr: string;
 }
 
 export const COURSE_META = {
-  university: 'Ain Shams National University (NASU) — Faculty of Medicine',
-  module: 'Respiratory System Module — Public Smoking Awareness Assignment',
-  coordinator: 'Dr. Esraa Mostafa Elnahas (Lecturer of Pharmacology & Module Coordinator)',
-  recognition: 'Recognition Session: Dr. Nayera — Tuesday, December 29, 2026',
-  deadline: 'Submission Deadline: Thursday, December 17, 2026 (11:59 PM)',
-  groupLabel: 'Group 2, Subgroup 6',
+  universityEn: 'Ain Shams National University (NASU), Faculty of Medicine',
+  universityAr: 'جامعة عين شمس الأهلية، كلية الطب البشري',
+  moduleEn: 'Respiratory System Module, Public Smoking Awareness Assignment',
+  moduleAr: 'موديول الجهاز التنفسي، مشروع التوعية بمخاطر التدخين',
+  coordinatorEn: 'Dr. Esraa Mostafa Elnahas (Lecturer of Pharmacology & Module Coordinator)',
+  coordinatorAr: 'د. إسراء مصطفى النحاس (مدرس الفارماكولوجي ومنسق موديول الجهاز التنفسي)',
+  recognitionEn: 'Recognition Session: Dr. Nayera, Tuesday, December 29, 2026',
+  recognitionAr: 'جلسة التكريم: د. نيرة، الثلاثاء ٢٩ ديسمبر ٢٠٢٦',
+  groupLabelEn: 'Group 2, Subgroup 6',
+  groupLabelAr: 'المجموعة ٢، المجموعة الفرعية ٦',
   siteUrl: 'https://see-through-the-smoke.vercel.app',
 };
 
 export const GROUP_ROSTER: GroupMember[] = [
-  { id: '2520110031', name: 'John Farag Rashad Aziz Farag', role: 'Scientific Lead & Dossier' },
-  { id: '2520110032', name: 'Omar Mostafa Ismail Radwan Aleraky', role: 'Plain-Language Fact QA' },
-  { id: '2520110033', name: 'Abdelrahman Hani Zakaria Gomaa Elsayid', role: 'Platform & Cinema Architecture' },
-  { id: '2520110035', name: 'Montaha Mazhar Fayez Abdelwahab', role: 'Public Messaging & Family Air Safety' },
-  { id: '2520110036', name: 'Youssef Waleed Elsaeed Attia Ibrahim', role: 'Visual Art Direction & Storyboard' },
-  { id: '2520110037', name: 'Ali Mohamed Idris Mohamed Abdelkarim', role: 'Campaign Posters & Print Brief' },
-  { id: '2520110038', name: 'Arwa Magdy Fikry Abdelsameaa Shatla', role: 'Recovery Timeline & Youth Facts' },
+  { id: '2520110031', name: 'John Farag Rashad Aziz Farag', roleEn: 'Scientific Lead & Dossier', roleAr: 'القيادة العلمية والملف البحثي' },
+  { id: '2520110032', name: 'Omar Mostafa Ismail Radwan Aleraky', roleEn: 'Plain-Language Fact QA', roleAr: 'مراجعة الدقة العلمية المبسطة' },
+  { id: '2520110033', name: 'Abdelrahman Hani Zakaria Gomaa Elsayid', roleEn: 'Bilingual Web & Cinema Lead', roleAr: 'تصميم المنصة التفاعلية والفيديو' },
+  { id: '2520110035', name: 'Montaha Mazhar Fayez Abdelwahab', roleEn: 'Egyptian Public Copy & Family Air', roleAr: 'المحتوى المصري وصحة الأسرة' },
+  { id: '2520110036', name: 'Youssef Waleed Elsaeed Attia Ibrahim', roleEn: 'Vector Illustration & Drag Stage', roleAr: 'الرسوم التوضيحية والمقارنة التفاعلية' },
+  { id: '2520110037', name: 'Ali Mohamed Idris Mohamed Abdelkarim', roleEn: 'Campaign Posters & Executive PDF', roleAr: 'البوسترات المطبوعة والملف التنفيذي' },
+  { id: '2520110038', name: 'Arwa Magdy Fikry Abdelsameaa Shatla', roleEn: 'Egypt Youth Facts & Recovery Clock', roleAr: 'ساعة التعافي وحقائق الشباب' },
 ];
 
 export const CLAIM_BOUNDARIES: ClaimBoundary[] = [
   {
-    topic: 'Nicotine vs. Burned Smoke',
-    plainTruth: 'Nicotine is what keeps the brain hooked; burning tobacco releases tar and thousands of harmful smoke chemicals that injure airways and raise long-term disease risk.',
-    neverClaim: 'Never say "nicotine directly causes lung cancer."',
+    topicEn: 'Nicotine vs. Burned Smoke',
+    topicAr: 'النيكوتين ضد الدخان المحروق',
+    plainTruthEn: 'Nicotine is what hooks your craving; burning tobacco leaf releases tar and thousands of harmful smoke chemicals that injure lungs and raise cancer risk.',
+    plainTruthAr: 'النيكوتين هو سبب التعود والإدمان، بينما حرق التبغ هو اللي بيطلع القطران وآلاف الكيماويات اللي بتأذي الرئة وتزود خطر السرطان.',
   },
   {
-    topic: 'Vapes and E-Cigarettes',
-    plainTruth: 'E-cigarettes heat flavored liquids into fine chemical droplets carrying nicotine and trace irritants. They are not harmless water vapor, even though they burn less tar than paper cigarettes.',
-    neverClaim: 'Never call vape clouds harmless water vapor, and never equate vaping one-to-one with burning cigarettes.',
+    topicEn: 'Vapes and E-Cigarettes',
+    topicAr: 'الفيب والسجائر الإلكترونية',
+    plainTruthEn: 'Vapes produce heated fine droplets with nicotine and trace irritants. They burn less tar than cigarettes, yet they are never harmless water vapor.',
+    plainTruthAr: 'الفيب بيطلع رذاذ متسخّن فيه نيكوتين وكيماويات دقيقة. أيوه أقل قطرانا من السجاير، بس مستحيل يكون بخار مية آمن.',
   },
   {
-    topic: 'Shisha / Waterpipe',
-    plainTruth: 'Bubbling cools the smoke so the throat feels calm, while glowing charcoal still drives carbon monoxide and toxins into the lungs and bloodstream.',
-    neverClaim: 'Never suggest water filtration removes toxic gases or makes shisha gentle.',
+    topicEn: 'Shisha / Waterpipe',
+    topicAr: 'الشيشة والمية الباردة',
+    plainTruthEn: 'Cold glass water only lowers smoke temperature so it feels milder on the throat, while charcoal pumps carbon monoxide straight into blood.',
+    plainTruthAr: 'المية في الإزاز بتبرد الدخان عشان يبان خفيف على الزور، لكن الفحم بيبعت أول أكسيد الكربون لدمك من غير أي فلترة.',
   },
   {
-    topic: 'Youth & Egypt Survey Numbers',
-    plainTruth: 'The WHO 2025 Egypt country profile cites 13.6% tobacco trial/use from the historical Global Youth Tobacco Survey (ages 13–15), alongside UNICEF 2024 / EFHS 2021 tracking youth risk awareness.',
-    neverClaim: 'Never present historical 2014 survey figures as brand-new 2026 national counts.',
+    topicEn: 'Egypt Youth Surveys',
+    topicAr: 'إحصائيات الشباب في مصر',
+    plainTruthEn: 'WHO 2025 Egypt country profile cites 13.6% tobacco trial/use among students aged 13 to 15 (historical GYTS youth survey), alongside UNICEF 2024 tracking awareness.',
+    plainTruthAr: 'تقرير منظمة الصحة العالمية لمصر ٢٠٢٥ بيستشهد بنسبة ١٣.٦٪ من طلبة ١٣ لـ ١٥ سنة جربوا التبغ، وده بيأكد أهمية الوعي البدري.',
   },
   {
-    topic: 'Secondhand Smoke, Pregnancy & Kids',
-    plainTruth: 'Open windows and hallway fans leave smoke droplets clinging to fabrics and drifting through rooms. Only 100% smoke-free indoor air protects babies, children, and expecting mothers.',
-    neverClaim: 'Never claim smoking by an open window eliminates indoor household exposure.',
+    topicEn: 'Secondhand Smoke, Pregnancy & Kids',
+    topicAr: 'التدخين السلبي والحمل والأطفال',
+    plainTruthEn: 'Cracking a window lets fine smoke particles cling to sofas and curl back indoors. Only 100% smoke-free indoor air protects babies and mothers.',
+    plainTruthAr: 'فتح الشباك أو الوقوف في البلكونة بيرجّع الدخان على الكنب وهدوم الأطفال. الأمان الوحيد هوا نضيف ١٠٠٪ جوه البيت.',
   },
 ];
 

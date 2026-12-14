@@ -2,17 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from './components/Navbar';
-import { HeroCinema } from './components/HeroCinema';
-import { DisguisesSection } from './components/DisguisesSection';
-import { ImpactCalculator } from './components/ImpactCalculator';
-import { RecoveryAndMyths } from './components/RecoveryAndMyths';
-import { PosterGallery } from './components/PosterGallery';
+import { HeroStage } from './components/HeroStage';
+import { SmokeRevealJourney } from './components/SmokeRevealJourney';
+import { EgyptTrapQuiz } from './components/EgyptTrapQuiz';
+import { ClearAirPuzzle } from './components/ClearAirPuzzle';
+import { LifeRecoveryHub } from './components/LifeRecoveryHub';
+import { PosterShowcase } from './components/PosterShowcase';
 import { SourcesModal } from './components/SourcesModal';
 import { PrintableExecutiveView } from './components/PrintableViews';
+import type { Lang } from './data/bilingualContent';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
+  const [lang, setLang] = useState<Lang>('en');
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -22,16 +25,25 @@ export default function App() {
       : null;
 
   useEffect(() => {
+    if (printMode === 'executive') {
+      document.documentElement.lang = 'en';
+      document.documentElement.dir = 'ltr';
+      return;
+    }
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }, [lang, printMode]);
+
+  useEffect(() => {
     if (printMode) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
 
     const ctx = gsap.context(() => {
       gsap.from('.hero-stagger', {
-        y: 20,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.1,
+        y: 18,
+        duration: 0.75,
+        stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform',
       });
@@ -49,13 +61,13 @@ export default function App() {
 
       gsap.utils.toArray<HTMLElement>('.reveal-section').forEach((sec) => {
         gsap.from(sec, {
-          y: 22,
+          y: 20,
           duration: 0.65,
           ease: 'power2.out',
           clearProps: 'transform',
           scrollTrigger: {
             trigger: sec,
-            start: 'top 90%',
+            start: 'top 92%',
             once: true,
           },
         });
@@ -71,15 +83,24 @@ export default function App() {
 
   return (
     <div ref={rootRef} className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
-      <Navbar onOpenSources={() => setSourcesOpen(true)} />
+      <Navbar
+        lang={lang}
+        onToggleLang={() => setLang((prev) => (prev === 'en' ? 'ar' : 'en'))}
+        onOpenSources={() => setSourcesOpen(true)}
+      />
       <main>
-        <HeroCinema />
-        <DisguisesSection />
-        <ImpactCalculator />
-        <RecoveryAndMyths />
-        <PosterGallery />
+        <HeroStage lang={lang} />
+        <SmokeRevealJourney lang={lang} />
+        <EgyptTrapQuiz lang={lang} />
+        <ClearAirPuzzle lang={lang} />
+        <LifeRecoveryHub lang={lang} />
+        <PosterShowcase lang={lang} />
       </main>
-      <SourcesModal open={sourcesOpen} onClose={() => setSourcesOpen(false)} />
+      <SourcesModal
+        lang={lang}
+        open={sourcesOpen}
+        onClose={() => setSourcesOpen(false)}
+      />
     </div>
   );
 }

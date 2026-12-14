@@ -6,13 +6,15 @@ import {
   COURSE_META,
   GROUP_ROSTER,
 } from '../data/evidence';
+import type { Lang } from '../data/bilingualContent';
 
 interface SourcesModalProps {
+  lang: Lang;
   open: boolean;
   onClose: () => void;
 }
 
-export function SourcesModal({ open, onClose }: SourcesModalProps) {
+export function SourcesModal({ lang, open, onClose }: SourcesModalProps) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -40,11 +42,16 @@ export function SourcesModal({ open, onClose }: SourcesModalProps) {
       <div className="relative z-10 max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-[var(--radius-lg)] bg-[var(--bg)] p-7 shadow-2xl sm:p-10">
         <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] pb-6">
           <div>
-            <h2 className="font-serif text-3xl text-[var(--ink)] sm:text-4xl">
-              Scientific Boundaries & Team
+            <h2
+              className={`text-3xl text-[var(--ink)] sm:text-4xl ${
+                lang === 'ar' ? 'font-extrabold' : 'font-serif'
+              }`}
+            >
+              {lang === 'ar' ? 'المصادر العلمية وفريق العمل' : 'Scientific Boundaries & Team'}
             </h2>
             <p className="mt-2 text-sm text-[var(--ink-muted)]">
-              {COURSE_META.university}, {COURSE_META.coordinator}
+              {lang === 'ar' ? COURSE_META.universityAr : COURSE_META.universityEn},{' '}
+              {lang === 'ar' ? COURSE_META.coordinatorAr : COURSE_META.coordinatorEn}
             </p>
           </div>
           <button
@@ -58,32 +65,17 @@ export function SourcesModal({ open, onClose }: SourcesModalProps) {
         </div>
 
         <div className="mt-8">
-          <h3 className="font-serif text-2xl text-[var(--ink)]">
-            How every public claim is verified
+          <h3 className={`text-2xl text-[var(--ink)] ${lang === 'ar' ? 'font-bold' : 'font-serif'}`}>
+            {lang === 'ar' ? 'دقة المعلومات المبسطة للجمهور' : 'How every public claim is verified'}
           </h3>
           <div className="mt-4 divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
             {CLAIM_BOUNDARIES.map((b) => (
-              <div key={b.topic} className="py-4">
-                <p className="text-sm font-semibold text-[var(--ink)]">{b.topic}</p>
-                <p className="mt-1 text-sm text-[var(--ink-secondary)]">{b.plainTruth}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-10">
-          <h3 className="font-serif text-2xl text-[var(--ink)]">
-            Project Team, {COURSE_META.groupLabel}
-          </h3>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {GROUP_ROSTER.map((member) => (
-              <div
-                key={member.id}
-                className="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3"
-              >
-                <p className="text-sm font-semibold text-[var(--ink)]">{member.name}</p>
-                <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
-                  ID {member.id}: {member.role}
+              <div key={b.topicEn} className="py-4">
+                <p className="text-sm font-bold text-[var(--ink)]">
+                  {lang === 'ar' ? b.topicAr : b.topicEn}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {lang === 'ar' ? b.plainTruthAr : b.plainTruthEn}
                 </p>
               </div>
             ))}
@@ -91,10 +83,31 @@ export function SourcesModal({ open, onClose }: SourcesModalProps) {
         </div>
 
         <div className="mt-10">
+          <h3 className={`text-2xl text-[var(--ink)] ${lang === 'ar' ? 'font-bold' : 'font-serif'}`}>
+            {lang === 'ar' ? `فريق العمل (${COURSE_META.groupLabelAr})` : `Project Team (${COURSE_META.groupLabelEn})`}
+          </h3>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {GROUP_ROSTER.map((member) => (
+              <div
+                key={member.id}
+                className="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3"
+              >
+                <p dir="ltr" className="text-sm font-bold text-[var(--ink)]">
+                  {member.name}
+                </p>
+                <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                  ID {member.id}: {lang === 'ar' ? member.roleAr : member.roleEn}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-10" dir="ltr">
           <h3 className="font-serif text-2xl text-[var(--ink)]">
             APA 7 References ({APA_REFERENCES.length})
           </h3>
-          <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+          <ol className="mt-4 list-decimal space-y-2.5 ps-5 text-xs leading-relaxed text-[var(--ink-secondary)]">
             {APA_REFERENCES.map((ref) => (
               <li key={ref} className="break-words">
                 {ref}
