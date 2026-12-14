@@ -8,7 +8,7 @@ interface DisguiseSpotlightProps {
 
 export function DisguiseSpotlight({ lang }: DisguiseSpotlightProps) {
   const [idx, setIdx] = useState(0);
-  const [lens, setLens] = useState<'illusion' | 'reality'>('reality');
+  const [lens, setLens] = useState<'illusion' | 'reality'>('illusion');
   const stageRef = useRef<HTMLDivElement>(null);
   const current = SPOTLIGHT_ITEMS[idx];
 
@@ -55,7 +55,7 @@ export function DisguiseSpotlight({ lang }: DisguiseSpotlightProps) {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setIdx(i)}
+                  onClick={() => { setIdx(i); setLens('illusion'); }}
                   className={`rounded-full px-4 py-2 text-sm font-semibold ${
                     i === idx
                       ? 'bg-[var(--ink)] text-white'

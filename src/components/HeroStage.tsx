@@ -62,7 +62,7 @@ export function HeroStage({ lang }: HeroStageProps) {
             {!playing ? (
               <div className="relative h-full w-full">
                 <img
-                  src="/art/hero-breath.png"
+                  src="/art/video-thumbnail.png"
                   alt={SITE_COPY.brandLong[lang]}
                   className="h-full w-full object-cover object-center"
                 />
@@ -88,7 +88,7 @@ export function HeroStage({ lang }: HeroStageProps) {
               <video
                 ref={videoRef}
                 src="/videos/see-through-the-smoke.mp4"
-                poster="/art/hero-breath.png"
+                poster="/art/video-thumbnail.png"
                 controls
                 playsInline
                 className="h-full w-full bg-[var(--bg)] object-cover"

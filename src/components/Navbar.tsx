@@ -1,4 +1,3 @@
-import { Globe } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { SITE_COPY, type Lang } from '../data/content';
 
@@ -37,21 +36,20 @@ export function Navbar({ lang, onToggleLang, onOpenSources }: NavbarProps) {
           </a>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <button
             type="button"
             onClick={onToggleLang}
-            aria-label="Switch language between English and Egyptian Arabic"
-            className="surface-lift inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[var(--accent)] px-2.5 py-1 text-xs font-bold text-white sm:gap-1.5 sm:px-4 sm:py-1.5 sm:text-sm"
+            aria-label="Switch language between English and Arabic"
+            className="surface-lift inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--ink)] sm:px-4 sm:text-sm"
           >
-            <Globe className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-            <span>{lang === 'en' ? 'مصري' : 'English'}</span>
+            {lang === 'en' ? 'عربي' : 'English'}
           </button>
 
           <button
             type="button"
             onClick={onOpenSources}
-            className="surface-lift shrink-0 whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-[var(--ink)] sm:px-4 sm:py-1.5 sm:text-sm"
+            className="surface-lift shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] sm:px-3.5 sm:text-sm"
           >
             {SITE_COPY.sourcesBtn[lang]}
           </button>

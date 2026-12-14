@@ -67,24 +67,6 @@ export function SourcesModal({ lang, open, onClose }: SourcesModalProps) {
 
           <div className="mt-8">
             <h3 className={`text-2xl text-[var(--ink)] ${lang === 'ar' ? 'font-bold' : 'font-serif'}`}>
-              {lang === 'ar' ? 'مراجعة المعلومات المبسطة' : 'How every public claim is verified'}
-            </h3>
-            <div className="mt-4 divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
-              {CLAIM_BOUNDARIES.map((b) => (
-                <div key={b.topicEn} className="py-4">
-                  <p className="text-sm font-bold text-[var(--ink)]">
-                    {lang === 'ar' ? b.topicAr : b.topicEn}
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    {lang === 'ar' ? b.plainTruthAr : b.plainTruthEn}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-10">
-            <h3 className={`text-2xl text-[var(--ink)] ${lang === 'ar' ? 'font-bold' : 'font-serif'}`}>
               {lang === 'ar' ? `فريق العمل (${COURSE_META.groupLabelAr})` : `Project Team (${COURSE_META.groupLabelEn})`}
             </h3>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -96,8 +78,26 @@ export function SourcesModal({ lang, open, onClose }: SourcesModalProps) {
                   <p dir="ltr" className="text-sm font-bold text-[var(--ink)]">
                     {member.name}
                   </p>
-                  <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
-                    ID {member.id}: {lang === 'ar' ? member.roleAr : member.roleEn}
+                  <p dir="ltr" className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                    ID {member.id}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-10">
+            <h3 className={`text-2xl text-[var(--ink)] ${lang === 'ar' ? 'font-bold' : 'font-serif'}`}>
+              {lang === 'ar' ? 'مراجعة المعلومات المبسطة' : 'How every public claim is verified'}
+            </h3>
+            <div className="mt-4 divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
+              {CLAIM_BOUNDARIES.map((b) => (
+                <div key={b.topicEn} className="py-4">
+                  <p className="text-sm font-bold text-[var(--ink)]">
+                    {lang === 'ar' ? b.topicAr : b.topicEn}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    {lang === 'ar' ? b.plainTruthAr : b.plainTruthEn}
                   </p>
                 </div>
               ))}
