@@ -121,8 +121,8 @@ export const SITE_COPY = {
       ar: 'تنبيه صحي: هذه المنصة للتوعية الصحية العامة وليست بديلاً عن الاستشارة الطبية. لو عندك أعراض تنفسية، استشر طبيباً متخصصاً.',
     },
     referencesScope: {
-      en: 'References 1–13 support medical and epidemiological claims; References 14–15 support the bilingual Egyptian Arabic communication approach.',
-      ar: 'المصادر ١–١٣ تدعم الحقائق الطبية والإحصائية، والمصادر ١٤–١٥ تدعم أسلوب التوعية بالعامية المصرية المبسطة.',
+      en: 'Listed alphabetically: WHO, CDC, UNICEF, and peer-reviewed prevention evidence alongside Egyptian Arabic communication studies (Abdelreheem, 2024; Wafa, 2025).',
+      ar: 'مرتبة أبجدياً: تقارير منظمة الصحة العالمية وCDC واليونيسف وأبحاث الوقاية بجانب دراسات التوعية بالعامية المصرية (Abdelreheem, 2024; Wafa, 2025).',
     },
   },
 };

@@ -131,14 +131,14 @@ export function SourcesModal({ lang, open, onClose }: SourcesModalProps) {
             </p>
           </div>
 
-          <div className="mt-10" dir="ltr">
-            <h3 className="font-serif text-2xl text-[var(--ink)]">
+          <div className="mt-10">
+            <h3 className="font-serif text-2xl text-[var(--ink)]" dir="ltr">
               APA 7 References ({APA_REFERENCES.length})
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
-              {SITE_COPY.sources.referencesScope.en}
+              {SITE_COPY.sources.referencesScope[lang]}
             </p>
-            <ol className="mt-4 list-decimal space-y-2.5 ps-5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            <ol dir="ltr" className="mt-4 list-decimal space-y-2.5 ps-5 text-xs leading-relaxed text-[var(--ink-secondary)]">
               {APA_REFERENCES.map((ref) => (
                 <li key={ref} className="break-words">
                   {renderApaWithLink(ref)}

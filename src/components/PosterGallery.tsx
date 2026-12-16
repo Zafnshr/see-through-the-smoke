@@ -58,7 +58,7 @@ export function PosterGallery({ lang }: PosterGalleryProps) {
                   type="button"
                   onClick={() => setZoomed(poster)}
                   aria-label={poster.title}
-                  className="absolute end-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--surface)] text-[var(--ink)] opacity-0 shadow-sm group-hover:opacity-100 focus:opacity-100"
+                  className="absolute end-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--surface)] text-[var(--ink)] opacity-95 shadow-sm focus:opacity-100 lg:opacity-0 lg:group-hover:opacity-100"
                 >
                   <Maximize2 className="h-4 w-4" />
                 </button>
@@ -94,15 +94,15 @@ export function PosterGallery({ lang }: PosterGalleryProps) {
         </div>
 
         <footer className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-[var(--line)] pt-10">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <img
               src="/nasu-logo.webp"
-              alt="Ain Shams National University"
+              alt={lang === 'ar' ? 'جامعة عين شمس الأهلية' : 'Ain Shams National University'}
               className="h-10 w-auto shrink-0 object-contain sm:h-11"
             />
             <span aria-hidden="true" className="h-7 w-px shrink-0 bg-[var(--line)]" />
             <BrandLogo className="h-10 w-10 shrink-0 text-[var(--ink)] sm:h-11 sm:w-11" />
-            <div>
+            <div className="min-w-0">
               <p
                 className={`text-xl text-[var(--ink)] sm:text-2xl ${
                   lang === 'ar' ? 'font-bold' : 'font-serif'

@@ -22,7 +22,7 @@ export function Navbar({ lang, onToggleLang, onOpenSources }: NavbarProps) {
         >
           <img
             src="/nasu-logo.webp"
-            alt="Ain Shams National University"
+            alt={lang === 'ar' ? 'جامعة عين شمس الأهلية' : 'Ain Shams National University'}
             className="h-6 w-auto shrink-0 object-contain sm:h-9"
           />
           <span aria-hidden="true" className="h-4 w-px shrink-0 bg-[var(--line)] sm:h-6" />

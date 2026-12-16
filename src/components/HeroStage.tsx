@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Play, Download } from 'lucide-react';
 import { SITE_COPY, type Lang } from '../data/content';
 
@@ -10,12 +10,14 @@ export function HeroStage({ lang }: HeroStageProps) {
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => {
-    if (playing && videoRef.current) {
-      videoRef.current.muted = false;
-      videoRef.current.play().catch(() => {});
+  const handlePlay = () => {
+    setPlaying(true);
+    const v = videoRef.current;
+    if (v) {
+      v.muted = false;
+      v.play().catch(() => {});
     }
-  }, [playing]);
+  };
 
   return (
     <section
@@ -51,7 +53,7 @@ export function HeroStage({ lang }: HeroStageProps) {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => setPlaying(true)}
+              onClick={handlePlay}
               className="surface-lift inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--ink)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--accent)]"
             >
               <Play className="h-4 w-4 fill-current" />
@@ -69,8 +71,27 @@ export function HeroStage({ lang }: HeroStageProps) {
 
         <div className="hero-stagger hero-parallax lg:col-span-7">
           <div className="relative aspect-video overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--surface)]">
-            {!playing ? (
-              <div className="relative h-full w-full">
+            <video
+              ref={videoRef}
+              controls={playing}
+              playsInline
+              preload="metadata"
+              poster="/art/video-thumbnail.webp"
+              onPlay={() => setPlaying(true)}
+              onEnded={() => setPlaying(false)}
+              className="h-full w-full bg-[var(--bg)] object-cover"
+            >
+              <source src="/videos/see-through-the-smoke.mp4" type="video/mp4" />
+              <track
+                kind="captions"
+                src="/videos/see-through-the-smoke.vtt"
+                srcLang="en"
+                label="English"
+              />
+            </video>
+
+            {!playing && (
+              <div className="absolute inset-0 z-10 h-full w-full">
                 <img
                   src="/art/video-thumbnail.webp"
                   alt={SITE_COPY.brandLong[lang]}
@@ -85,7 +106,7 @@ export function HeroStage({ lang }: HeroStageProps) {
                 />
                 <button
                   type="button"
-                  onClick={() => setPlaying(true)}
+                  onClick={handlePlay}
                   aria-label={SITE_COPY.hero.watchBtn[lang]}
                   className="surface-lift absolute inset-0 flex items-center justify-center"
                 >
@@ -94,22 +115,6 @@ export function HeroStage({ lang }: HeroStageProps) {
                   </span>
                 </button>
               </div>
-            ) : (
-              <video
-                ref={videoRef}
-                src="/videos/see-through-the-smoke.mp4"
-                poster="/art/video-thumbnail.webp"
-                controls
-                playsInline
-                className="h-full w-full bg-[var(--bg)] object-cover"
-              >
-                <track
-                  kind="captions"
-                  src="/videos/see-through-the-smoke.vtt"
-                  srcLang="en"
-                  label="English"
-                />
-              </video>
             )}
           </div>
 
