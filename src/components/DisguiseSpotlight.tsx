@@ -169,6 +169,10 @@ export function DisguiseSpotlight({ lang }: DisguiseSpotlightProps) {
             </div>
           </div>
         </div>
+
+        <p className="mt-10 border-t border-[var(--line)] pt-4 text-xs text-[var(--ink-muted)]">
+          {SITE_COPY.spotlight.sourceNote[lang]}
+        </p>
       </div>
     </section>
   );

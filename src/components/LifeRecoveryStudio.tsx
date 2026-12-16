@@ -237,6 +237,11 @@ export function LifeRecoveryStudio({ lang }: LifeRecoveryStudioProps) {
             </div>
           </div>
         </div>
+
+        <div className="mt-8 space-y-1.5 border-t border-[var(--line)] pt-4 text-xs text-[var(--ink-muted)]">
+          <p>{SITE_COPY.studio.disclaimer[lang]}</p>
+          <p>{SITE_COPY.studio.sourceNote[lang]}</p>
+        </div>
       </div>
     </section>
   );

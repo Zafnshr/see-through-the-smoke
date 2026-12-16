@@ -37,8 +37,8 @@ export const SITE_COPY = {
     {
       value: { en: '13.6%', ar: '١٣٫٦٪' },
       caption: {
-        en: 'Students aged 13 to 15 in Egypt who tried tobacco (WHO Profile)',
-        ar: 'من طلبة ١٣ لـ ١٥ سنة في مصر جربوا التبغ حسب تقرير منظمة الصحة العالمية',
+        en: 'Students aged 13 to 15 in Egypt who currently use tobacco (GYTS 2014)',
+        ar: 'من الطلبة من ١٣ لـ ١٥ سنة في مصر بيستخدموا التبغ حالياً (GYTS 2014)',
       },
     },
     {
@@ -65,6 +65,10 @@ export const SITE_COPY = {
     },
     illusionTab: { en: 'Surface Look', ar: 'الشكل المخادع' },
     realityTab: { en: 'Real Air Impact', ar: 'الأثر الحقيقي' },
+    sourceNote: {
+      en: 'Sources: CDC (2024) Hookahs & E-Cigarettes; WHO (2026) Tobacco & COPD Fact Sheets; U.S. Surgeon General (2016).',
+      ar: 'المصادر: مركز السيطرة على الأمراض CDC (٢٠٢٤) ومنظمة الصحة العالمية WHO (٢٠٢٦).',
+    },
   },
   myths: {
     title: { en: 'Common cafe and home beliefs, checked.', ar: 'أشهر كلام القهوة والبيت.. صح ولا غلط؟' },
@@ -78,6 +82,10 @@ export const SITE_COPY = {
     resetBtn: { en: 'Reset', ar: 'إعادة' },
     rightLabel: { en: 'Right:', ar: 'صح:' },
     wrongLabel: { en: 'Not quite:', ar: 'معلومة مهمة:' },
+    sourceNote: {
+      en: 'Sources: WHO EMRO Tobacco Profile (2025); CDC Secondhand Smoke & Youth Vaping Reviews (2024).',
+      ar: 'المصادر: منظمة الصحة العالمية (٢٠٢٥) ومركز السيطرة على الأمراض CDC (٢٠٢٤).',
+    },
   },
   studio: {
     title: { en: 'What quitting returns in a year and a day.', ar: 'اللي بيرجعلك في السنة وفي أول يوم.' },
@@ -89,6 +97,14 @@ export const SITE_COPY = {
     hoursSaved: { en: 'hours free of smoke / year', ar: 'ساعة بعيد عن الدخان / سنة' },
     goalsTitle: { en: 'Goals unlocked at this pace:', ar: 'أهداف تقدر تحققها بالتوفير ده:' },
     clockLabel: { en: 'Healing Clock', ar: 'ساعة التعافي' },
+    disclaimer: {
+      en: 'Illustrative estimates based on average Egyptian market prices (Dec 2026) and typical session times.',
+      ar: 'تقديرات تقريبية بناءً على متوسط الأسعار في السوق المصري (ديسمبر ٢٠٢٦) ومدة الجلسة المعتادة.',
+    },
+    sourceNote: {
+      en: 'Healing timeline sources: WHO & CDC Benefits of Quitting Smoking Guidelines (2024–2026).',
+      ar: 'مصدر مراحل التعافي: إرشادات منظمة الصحة العالمية WHO ومركز CDC للتعافي بعد التوقف.',
+    },
   },
   posters: {
     title: { en: 'Print posters ready to share.', ar: 'بوسترات الحملة الجاهزة للطباعة.' },
@@ -98,6 +114,16 @@ export const SITE_COPY = {
     },
     downloadBtn: { en: 'Download PNG', ar: 'تحميل' },
     scanHint: { en: 'Scan to open on phone', ar: 'امسح الكود على الموبايل' },
+  },
+  sources: {
+    medicalDisclaimer: {
+      en: 'Health Notice: This platform is for public health awareness only, not personal medical advice. If you have breathing symptoms, please consult a qualified doctor.',
+      ar: 'تنبيه صحي: هذه المنصة للتوعية الصحية العامة وليست بديلاً عن الاستشارة الطبية. لو عندك أعراض تنفسية، استشر طبيباً متخصصاً.',
+    },
+    referencesScope: {
+      en: 'References 1–13 support medical and epidemiological claims; References 14–15 support the bilingual Egyptian Arabic communication approach.',
+      ar: 'المصادر ١–١٣ تدعم الحقائق الطبية والإحصائية، والمصادر ١٤–١٥ تدعم أسلوب التوعية بالعامية المصرية المبسطة.',
+    },
   },
 };
 
@@ -289,7 +315,7 @@ export const HEALING_STEPS = [
   { time: { en: '48 hrs', ar: '٤٨ ساعة' }, badge: { en: '48h', ar: '٤٨س' }, pct: 50, head: { en: 'Taste and smell wake back up.', ar: 'التذوق والشم يرجعوا ينوروا.' }, desc: { en: 'Food and fresh morning air suddenly feel sharper.', ar: 'طعم الأكل وريحة هوا الصبح يرجعوا أوضح.' } },
   { time: { en: '2 wks', ar: 'أسبوعين' }, badge: { en: '2w', ar: 'أسبوعين' }, pct: 68, head: { en: 'Stairs and brisk walks feel lighter.', ar: 'طلوع السلم والمشي يبقوا أخف.' }, desc: { en: 'Everyday breathing stamina grows noticeably steadier.', ar: 'نَفَسك يطول في الحركة والرياضة من غير نهجان.' } },
   { time: { en: '3 mos', ar: '٣ شهور' }, badge: { en: '3m', ar: '٣ شهور' }, pct: 84, head: { en: 'Morning cough eases sharply.', ar: 'كحّة الصبح تقل بشكل واضح.' }, desc: { en: 'Airways clear daily dust naturally on their own.', ar: 'الصدر يرجع ينضف نفسه طبيعي كل يوم.' } },
-  { time: { en: '1 yr', ar: 'سنة' }, badge: { en: '1y', ar: 'سنة' }, pct: 100, head: { en: 'Long-term heart strain drops by half.', ar: 'خطر أمراض القلب يقل للنص.' }, desc: { en: 'Twelve clean months bring lasting protection forward.', ar: 'سنة واحدة نضيفة تحمي قلبك وصدرك لسنين قدام.' } },
+  { time: { en: '1 yr', ar: 'سنة' }, badge: { en: '1y', ar: 'سنة' }, pct: 100, head: { en: 'Risk of coronary heart disease drops to about half that of a smoker.', ar: 'خطر أمراض القلب التاجية بيقل لحوالي النص مقارنة بالمدخن.' }, desc: { en: 'Twelve clean months bring lasting heart and lung protection forward.', ar: 'سنة واحدة نضيفة تحمي قلبك وصدرك لسنين قدام.' } },
 ];
 
 export interface PosterItem {
@@ -297,16 +323,17 @@ export interface PosterItem {
   lang: Lang;
   title: string;
   caption: string;
+  thumb: string;
   image: string;
 }
 
 export const POSTERS: PosterItem[] = [
-  { id: 'poster-cigarettes-en', lang: 'en', title: 'Burned smoke hurts.', caption: 'Separating nicotine addiction from burned smoke harm.', image: '/posters/poster-cigarettes-en.png' },
-  { id: 'poster-shisha-en', lang: 'en', title: 'Cool water is never a filter.', caption: 'Charcoal carbon monoxide bypasses blue shisha glass.', image: '/posters/poster-shisha-en.png' },
-  { id: 'poster-vape-en', lang: 'en', title: 'Not water vapor.', caption: 'Heated pods deliver nicotine salts, chemical aerosol, and trace metals.', image: '/posters/poster-vape-en.png' },
-  { id: 'poster-home-en', lang: 'en', title: 'Open windows never clear the room.', caption: 'Keeping every indoor room 100% smoke-free for family.', image: '/posters/poster-home-en.png' },
-  { id: 'poster-cigarettes-ar', lang: 'ar', title: 'الدخان المحروق بيأذي.', caption: 'النيكوتين يسبب التعود، والحرق بيبعت السموم للرئة.', image: '/posters/poster-cigarettes-ar.png' },
-  { id: 'poster-shisha-ar', lang: 'ar', title: 'مية الشيشة بتبرّد بس.', caption: 'الفحم المولّع بيبعت أول أكسيد الكربون مباشرة للدم.', image: '/posters/poster-shisha-ar.png' },
-  { id: 'poster-vape-ar', lang: 'ar', title: 'طعم فاكهة، مش بخار مية.', caption: 'سائل متسخّن محمل بنيكوتين وكيماويات دقيقة.', image: '/posters/poster-vape-ar.png' },
-  { id: 'poster-home-ar', lang: 'ar', title: 'الشباك المفتوح مش بيحمي البيت.', caption: 'الأمان الوحيد بيت خالي من الدخان لحماية الأطفال.', image: '/posters/poster-home-ar.png' },
+  { id: 'poster-cigarettes-en', lang: 'en', title: 'Smoke hurts. Nicotine hooks.', caption: 'Separating nicotine addiction from burned smoke harm.', thumb: '/posters/thumbs/poster-cigarettes-en.webp', image: '/posters/poster-cigarettes-en.png' },
+  { id: 'poster-shisha-en', lang: 'en', title: 'Cool water. Not a filter.', caption: 'Charcoal carbon monoxide bypasses blue shisha glass.', thumb: '/posters/thumbs/poster-shisha-en.webp', image: '/posters/poster-shisha-en.png' },
+  { id: 'poster-vape-en', lang: 'en', title: 'Not water vapor.', caption: 'Heated pods deliver nicotine salts, chemical aerosol, and trace metals.', thumb: '/posters/thumbs/poster-vape-en.webp', image: '/posters/poster-vape-en.png' },
+  { id: 'poster-home-en', lang: 'en', title: 'Open windows stay unsafe.', caption: 'Keeping every indoor room 100% smoke-free for family.', thumb: '/posters/thumbs/poster-home-en.webp', image: '/posters/poster-home-en.png' },
+  { id: 'poster-cigarettes-ar', lang: 'ar', title: 'الدخان بيأذي. النيكوتين بيشدك.', caption: 'النيكوتين يسبب التعود، والحرق بيبعت السموم للرئة.', thumb: '/posters/thumbs/poster-cigarettes-ar.webp', image: '/posters/poster-cigarettes-ar.png' },
+  { id: 'poster-shisha-ar', lang: 'ar', title: 'المية بتبرّد. مش بتفلتر.', caption: 'الفحم المولّع بيبعت أول أكسيد الكربون مباشرة للدم.', thumb: '/posters/thumbs/poster-shisha-ar.webp', image: '/posters/poster-shisha-ar.png' },
+  { id: 'poster-vape-ar', lang: 'ar', title: 'طعم فاكهة. مش بخار مية.', caption: 'سائل متسخّن محمل بنيكوتين وكيماويات دقيقة.', thumb: '/posters/thumbs/poster-vape-ar.webp', image: '/posters/poster-vape-ar.png' },
+  { id: 'poster-home-ar', lang: 'ar', title: 'الشباك المفتوح مش بيحمي البيت.', caption: 'الأمان الوحيد بيت خالي من الدخان لحماية الأطفال.', thumb: '/posters/thumbs/poster-home-ar.webp', image: '/posters/poster-home-ar.png' },
 ];

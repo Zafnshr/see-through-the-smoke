@@ -136,6 +136,10 @@ export function MythRealityDeck({ lang }: MythRealityDeckProps) {
             );
           })}
         </div>
+
+        <p className="mt-8 border-t border-[var(--line)] pt-4 text-xs text-[var(--ink-muted)]">
+          {SITE_COPY.myths.sourceNote[lang]}
+        </p>
       </div>
     </section>
   );

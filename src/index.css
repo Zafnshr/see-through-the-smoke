@@ -16,10 +16,10 @@
 
   --ink: #111315;
   --ink-secondary: rgba(17, 19, 21, 0.74);
-  --ink-muted: rgba(17, 19, 21, 0.54);
+  --ink-muted: rgba(17, 19, 21, 0.64);
   --line: rgba(17, 19, 21, 0.11);
 
-  --accent: #0066FF;
+  --accent: #0052D6;
   --ember: #D93829;
   --teal: #0D9488;
   --scrim: rgba(17, 19, 21, 0.65);
@@ -36,6 +36,7 @@
     color: var(--ink);
     font-family: var(--font-body);
     scroll-behavior: smooth;
+    scroll-padding-top: 84px;
     overflow-x: clip;
   }
 

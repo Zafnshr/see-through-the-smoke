@@ -45,12 +45,13 @@ export function PosterGallery({ lang }: PosterGalleryProps) {
         </div>
 
         <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-          {activePosters.map((poster) => (
+          {activePosters.map((poster, i) => (
             <article key={poster.id} className="poster-card group flex flex-col">
               <div className="surface-lift relative overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--surface)]">
                 <img
-                  src={poster.image}
+                  src={poster.thumb}
                   alt={poster.title}
+                  loading={i === 0 ? 'eager' : 'lazy'}
                   className="aspect-[3/4] w-full object-cover"
                 />
                 <button
@@ -63,7 +64,7 @@ export function PosterGallery({ lang }: PosterGalleryProps) {
                 </button>
               </div>
 
-              <div className="mt-4 flex items-start justify-between gap-3">
+              <div className="mt-4 flex flex-1 flex-col justify-between gap-3">
                 <div>
                   <h3
                     className={`text-xl text-[var(--ink)] ${
@@ -76,15 +77,17 @@ export function PosterGallery({ lang }: PosterGalleryProps) {
                     {poster.caption}
                   </p>
                 </div>
-                <a
-                  href={poster.image}
-                  download={`${poster.id}.png`}
-                  aria-label={`${SITE_COPY.posters.downloadBtn[lang]} ${poster.title}`}
-                  className="mt-1 inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>{SITE_COPY.posters.downloadBtn[lang]}</span>
-                </a>
+                <div>
+                  <a
+                    href={poster.image}
+                    download={`${poster.id}.png`}
+                    aria-label={`${SITE_COPY.posters.downloadBtn[lang]} ${poster.title}`}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    <span>{SITE_COPY.posters.downloadBtn[lang]}</span>
+                  </a>
+                </div>
               </div>
             </article>
           ))}

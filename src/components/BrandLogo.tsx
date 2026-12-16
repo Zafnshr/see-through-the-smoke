@@ -10,7 +10,7 @@ export function BrandLogo({ className = 'h-7 w-7' }: BrandLogoProps) {
   if (!imgFailed) {
     return (
       <img
-        src="/logo.png"
+        src="/logo.webp"
         alt=""
         aria-hidden="true"
         onError={() => setImgFailed(true)}

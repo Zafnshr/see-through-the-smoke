@@ -7,11 +7,32 @@ import {
   GROUP_ROSTER,
 } from '../data/evidence';
 import type { Lang } from '../data/content';
+import { SITE_COPY } from '../data/content';
 
 interface SourcesModalProps {
   lang: Lang;
   open: boolean;
   onClose: () => void;
+}
+
+function renderApaWithLink(ref: string) {
+  const match = ref.match(/(https:\/\/\S+)$/);
+  if (!match) return ref;
+  const url = match[1];
+  const prefix = ref.slice(0, ref.length - url.length);
+  return (
+    <>
+      {prefix}
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="break-all text-[var(--accent)] underline underline-offset-2 hover:opacity-80"
+      >
+        {url}
+      </a>
+    </>
+  );
 }
 
 export function SourcesModal({ lang, open, onClose }: SourcesModalProps) {
@@ -102,16 +123,22 @@ export function SourcesModal({ lang, open, onClose }: SourcesModalProps) {
                 </div>
               ))}
             </div>
+            <p className="mt-4 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              {SITE_COPY.sources.medicalDisclaimer[lang]}
+            </p>
           </div>
 
           <div className="mt-10" dir="ltr">
             <h3 className="font-serif text-2xl text-[var(--ink)]">
               APA 7 References ({APA_REFERENCES.length})
             </h3>
+            <p className="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
+              {SITE_COPY.sources.referencesScope.en}
+            </p>
             <ol className="mt-4 list-decimal space-y-2.5 ps-5 text-xs leading-relaxed text-[var(--ink-secondary)]">
               {APA_REFERENCES.map((ref) => (
                 <li key={ref} className="break-words">
-                  {ref}
+                  {renderApaWithLink(ref)}
                 </li>
               ))}
             </ol>
