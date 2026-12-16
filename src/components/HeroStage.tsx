@@ -8,14 +8,21 @@ interface HeroStageProps {
 
 export function HeroStage({ lang }: HeroStageProps) {
   const [playing, setPlaying] = useState(false);
+  const [videoError, setVideoError] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const handlePlay = () => {
     setPlaying(true);
+    setVideoError(false);
     const v = videoRef.current;
     if (v) {
       v.muted = false;
-      v.play().catch(() => {});
+      const p = v.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          // If unmuted play is blocked on iOS, controls remain visible for native tap
+        });
+      }
     }
   };
 
@@ -73,15 +80,16 @@ export function HeroStage({ lang }: HeroStageProps) {
           <div className="relative aspect-video overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--surface)]">
             <video
               ref={videoRef}
+              src="/videos/see-through-the-smoke.mp4"
               controls={playing}
               playsInline
-              preload="metadata"
+              preload="auto"
               poster="/art/video-thumbnail.webp"
               onPlay={() => setPlaying(true)}
               onEnded={() => setPlaying(false)}
+              onError={() => setVideoError(true)}
               className="h-full w-full bg-[var(--bg)] object-cover"
             >
-              <source src="/videos/see-through-the-smoke.mp4" type="video/mp4" />
               <track
                 kind="captions"
                 src="/videos/see-through-the-smoke.vtt"
@@ -89,6 +97,24 @@ export function HeroStage({ lang }: HeroStageProps) {
                 label="English"
               />
             </video>
+
+            {videoError && (
+              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[var(--bg)]/95 p-6 text-center">
+                <p className="text-sm font-medium text-[var(--ink)]">
+                  {lang === 'ar'
+                    ? 'تعذر تشغيل الفيديو داخل المتصفح.'
+                    : 'Could not play video inline.'}
+                </p>
+                <a
+                  href="/videos/see-through-the-smoke.mp4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-[var(--ink)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent)]"
+                >
+                  {lang === 'ar' ? 'افتح الفيديو مباشرة' : 'Open video directly'}
+                </a>
+              </div>
+            )}
 
             {!playing && (
               <div className="absolute inset-0 z-10 h-full w-full">
