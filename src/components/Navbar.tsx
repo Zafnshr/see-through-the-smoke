@@ -18,10 +18,16 @@ export function Navbar({ lang, onToggleLang, onOpenSources }: NavbarProps) {
         <a
           href="#top"
           onClick={() => setMenuOpen(false)}
-          className="inline-flex min-w-0 shrink items-center gap-1.5 whitespace-nowrap text-[14px] font-bold text-[var(--ink)] hover:opacity-75 sm:gap-3 sm:text-xl"
+          className="inline-flex min-w-0 shrink items-center gap-1.5 whitespace-nowrap text-[13px] font-bold text-[var(--ink)] hover:opacity-75 sm:gap-2.5 sm:text-xl"
         >
-          <BrandLogo className="h-7 w-7 shrink-0 sm:h-10 sm:w-10" />
-          <span className={lang === 'ar' ? 'text-[15px] sm:text-xl' : 'font-serif text-[16px] font-normal sm:text-2xl'}>
+          <img
+            src="/nasu-logo.webp"
+            alt="Ain Shams National University"
+            className="h-6 w-auto shrink-0 object-contain sm:h-9"
+          />
+          <span aria-hidden="true" className="h-4 w-px shrink-0 bg-[var(--line)] sm:h-6" />
+          <BrandLogo className="h-6 w-6 shrink-0 sm:h-9 sm:w-9" />
+          <span className={lang === 'ar' ? 'text-[14px] sm:text-xl' : 'font-serif text-[15px] font-normal sm:text-2xl'}>
             {SITE_COPY.brandLong[lang]}
           </span>
         </a>

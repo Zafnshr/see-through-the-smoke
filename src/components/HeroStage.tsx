@@ -102,7 +102,14 @@ export function HeroStage({ lang }: HeroStageProps) {
                 controls
                 playsInline
                 className="h-full w-full bg-[var(--bg)] object-cover"
-              />
+              >
+                <track
+                  kind="captions"
+                  src="/videos/see-through-the-smoke.vtt"
+                  srcLang="en"
+                  label="English"
+                />
+              </video>
             )}
           </div>
 

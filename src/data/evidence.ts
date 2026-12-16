@@ -27,13 +27,13 @@ export const COURSE_META = {
 };
 
 export const GROUP_ROSTER: GroupMember[] = [
-  { id: '2520110031', name: 'John Farag Rashad Aziz Farag', roleEn: 'Scientific Lead & Dossier', roleAr: 'القيادة العلمية والملف البحثي' },
-  { id: '2520110032', name: 'Omar Mostafa Ismail Radwan Aleraky', roleEn: 'Plain-Language Fact QA', roleAr: 'مراجعة الدقة العلمية المبسطة' },
-  { id: '2520110033', name: 'Abdelrahman Hani Zakaria Gomaa Elsayid', roleEn: 'Bilingual Web & Cinema Lead', roleAr: 'تصميم المنصة التفاعلية والفيديو' },
-  { id: '2520110035', name: 'Montaha Mazhar Fayez Abdelwahab', roleEn: 'Egyptian Public Copy & Family Air', roleAr: 'المحتوى المصري وصحة الأسرة' },
-  { id: '2520110036', name: 'Youssef Waleed Elsaeed Attia Ibrahim', roleEn: 'Interactive Comparison & Visual QA', roleAr: 'المقارنة التفاعلية ومراجعة الصور' },
-  { id: '2520110037', name: 'Ali Mohamed Idris Mohamed Abdelkarim', roleEn: 'Campaign Posters & Print Layout', roleAr: 'البوسترات المطبوعة وتصميم الطباعة' },
-  { id: '2520110038', name: 'Arwa Magdy Fikry Abdelsameaa Shatla', roleEn: 'Egypt Youth Facts & Recovery Clock', roleAr: 'ساعة التعافي وحقائق الشباب' },
+  { id: '2520110031', name: 'John Farag Rashad Aziz Farag', roleEn: 'Scientific Dossier & Research', roleAr: 'الملف العلمي والبحث' },
+  { id: '2520110032', name: 'Omar Mostafa Ismail Radwan Aleraky', roleEn: 'Medical Fact Review & Voiceover', roleAr: 'مراجعة الحقائق الطبية والتعليق الصوتي' },
+  { id: '2520110033', name: 'Abdelrahman Hani Zakaria Gomaa Elsayid', roleEn: 'Website, Video, Posters & Lead Production', roleAr: 'الموقع والفيديو والبوسترات والإنتاج الرئيسي' },
+  { id: '2520110035', name: 'Montaha Mazhar Fayez Abdelwahab', roleEn: 'Public Copy & Voiceover', roleAr: 'كتابة المحتوى العام والتعليق الصوتي' },
+  { id: '2520110036', name: 'Youssef Waleed Elsaeed Attia Ibrahim', roleEn: 'Visual Review & Voiceover', roleAr: 'مراجعة الصور والتعليق الصوتي' },
+  { id: '2520110037', name: 'Ali Mohamed Idris Mohamed Abdelkarim', roleEn: 'Campaign Posters Support & Voiceover', roleAr: 'دعم البوسترات والتعليق الصوتي' },
+  { id: '2520110038', name: 'Arwa Magdy Fikry Abdelsameaa Shatla', roleEn: 'Youth Facts, Recovery & Voiceover', roleAr: 'إحصائيات الشباب والتعافي والتعليق الصوتي' },
 ];
 
 export const CLAIM_BOUNDARIES: ClaimBoundary[] = [

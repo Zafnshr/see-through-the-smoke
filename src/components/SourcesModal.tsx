@@ -99,7 +99,10 @@ export function SourcesModal({ lang, open, onClose }: SourcesModalProps) {
                   <p dir="ltr" className="text-sm font-bold text-[var(--ink)]">
                     {member.name}
                   </p>
-                  <p dir="ltr" className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                  <p className="mt-0.5 text-xs font-medium text-[var(--accent)]">
+                    {lang === 'ar' ? member.roleAr : member.roleEn}
+                  </p>
+                  <p dir="ltr" className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
                     ID {member.id}
                   </p>
                 </div>

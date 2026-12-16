@@ -94,8 +94,14 @@ export function PosterGallery({ lang }: PosterGalleryProps) {
         </div>
 
         <footer className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-[var(--line)] pt-10">
-          <div className="flex items-start gap-3">
-            <BrandLogo className="h-11 w-11 shrink-0 text-[var(--ink)]" />
+          <div className="flex items-center gap-3">
+            <img
+              src="/nasu-logo.webp"
+              alt="Ain Shams National University"
+              className="h-10 w-auto shrink-0 object-contain sm:h-11"
+            />
+            <span aria-hidden="true" className="h-7 w-px shrink-0 bg-[var(--line)]" />
+            <BrandLogo className="h-10 w-10 shrink-0 text-[var(--ink)] sm:h-11 sm:w-11" />
             <div>
               <p
                 className={`text-xl text-[var(--ink)] sm:text-2xl ${
