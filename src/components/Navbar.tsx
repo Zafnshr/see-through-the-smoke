@@ -86,10 +86,11 @@ export function Navbar({ lang, onToggleLang, onOpenSources }: NavbarProps) {
               setMenuOpen(false);
               onOpenSources();
             }}
-            className="surface-lift inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ink)] transition-colors duration-200 hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-white lg:px-4 lg:py-1.5 lg:text-sm"
+            aria-label={SITE_COPY.sourcesBtn[lang]}
+            className="surface-lift inline-flex h-8 w-8 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--surface)] text-[11px] font-semibold text-[var(--ink)] transition-colors duration-200 hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-white sm:h-auto sm:w-auto sm:gap-1.5 sm:px-2.5 sm:py-1 lg:px-4 lg:py-1.5 lg:text-sm"
           >
-            <Users className="hidden h-3.5 w-3.5 shrink-0 lg:block" />
-            <span className="lg:hidden">{SITE_COPY.sourcesBtnShort[lang]}</span>
+            <Users className="h-4 w-4 shrink-0 sm:hidden lg:block lg:h-3.5 lg:w-3.5" />
+            <span className="hidden sm:inline lg:hidden">{SITE_COPY.sourcesBtnShort[lang]}</span>
             <span className="hidden lg:inline">{SITE_COPY.sourcesBtn[lang]}</span>
           </button>
 

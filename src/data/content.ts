@@ -37,8 +37,8 @@ export const SITE_COPY = {
     {
       value: { en: '13.6%', ar: '١٣٫٦٪' },
       caption: {
-        en: 'Students aged 13 to 15 in Egypt who currently use tobacco (GYTS 2014)',
-        ar: 'من الطلبة من ١٣ لـ ١٥ سنة في مصر بيستخدموا التبغ حالياً (GYTS 2014)',
+        en: 'Students aged 13 to 15 in Egypt who currently use tobacco (GYTS 2014, latest available national survey)',
+        ar: 'من الطلبة من ١٣ لـ ١٥ سنة في مصر بيستخدموا التبغ حالياً (GYTS 2014، أحدث مسح وطني متاح)',
       },
     },
     {
@@ -66,7 +66,7 @@ export const SITE_COPY = {
     illusionTab: { en: 'Surface Look', ar: 'الشكل المخادع' },
     realityTab: { en: 'Real Air Impact', ar: 'الأثر الحقيقي' },
     sourceNote: {
-      en: 'Sources: CDC (2024) Hookahs & E-Cigarettes; WHO (2026) Tobacco & COPD Fact Sheets; U.S. Surgeon General (2016).',
+      en: 'Sources: CDC (2024) Hookahs & E-Cigarettes; WHO (2026) Tobacco & COPD Fact Sheets.',
       ar: 'المصادر: مركز السيطرة على الأمراض CDC (٢٠٢٤) ومنظمة الصحة العالمية WHO (٢٠٢٦).',
     },
   },
@@ -83,7 +83,7 @@ export const SITE_COPY = {
     rightLabel: { en: 'Right:', ar: 'صح:' },
     wrongLabel: { en: 'Not quite:', ar: 'معلومة مهمة:' },
     sourceNote: {
-      en: 'Sources: WHO EMRO Tobacco Profile (2025); CDC Secondhand Smoke & Youth Vaping Reviews (2024).',
+      en: 'Sources: WHO (2025) Egypt country profile; CDC Secondhand Smoke & Youth Vaping Reviews (2024).',
       ar: 'المصادر: منظمة الصحة العالمية (٢٠٢٥) ومركز السيطرة على الأمراض CDC (٢٠٢٤).',
     },
   },
@@ -102,8 +102,8 @@ export const SITE_COPY = {
       ar: 'تقديرات تقريبية بناءً على متوسط الأسعار في السوق المصري (ديسمبر ٢٠٢٦) ومدة الجلسة المعتادة.',
     },
     sourceNote: {
-      en: 'Healing timeline sources: WHO & CDC Benefits of Quitting Smoking Guidelines (2024–2026).',
-      ar: 'مصدر مراحل التعافي: إرشادات منظمة الصحة العالمية WHO ومركز CDC للتعافي بعد التوقف.',
+      en: 'Healing timeline sources: WHO (2026) Tobacco fact sheet.',
+      ar: 'مصدر مراحل التعافي: منظمة الصحة العالمية WHO (٢٠٢٦).',
     },
   },
   posters: {
@@ -209,10 +209,10 @@ export const SPOTLIGHT_ITEMS: SpotlightItem[] = [
     },
     realitySummary: {
       en: 'Room airflow draws smoke wisps back onto curtains, sofas, and toys. Only completely smoke-free indoor rules protect children and expecting mothers.',
-      ar: 'تيار الهوا بيرد الدخان على الستاير والكنب ولعب الأطفال. الأمان الوحيد بيت خالي تماما من الدخان.',
+      ar: 'تيار الهوا بيرد الدخان على الستاير والكنب ولعب الأطفال. الأمان الوحيد بيت خالي تمامًا من الدخان.',
     },
     metricValue: { en: '100%', ar: '١٠٠٪' },
-    metricCaption: { en: 'Clean indoor air standard required to protect children', ar: 'نسبة الهوا النضيف المطلوبة لحماية الأطفال والحوامل' },
+    metricCaption: { en: 'Clean indoor air standard required to protect children and pregnant women', ar: 'نسبة الهوا النظيف المطلوبة لحماية الأطفال والحوامل' },
     surfaceImage: '/art/home-surface.webp',
     realImage: '/art/home-real.webp',
     surfaceAlt: { en: 'Sunlit Cairo living room with fresh clear air and wooden toy car', ar: 'صالة بيت مصرية مضيئة بهواء نقي ولعبة أطفال خشبية' },
