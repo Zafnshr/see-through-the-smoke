@@ -71,10 +71,26 @@ export function SourcesModal({ lang, open, onClose }: SourcesModalProps) {
               >
                 {lang === 'ar' ? 'المصادر العلمية وفريق العمل' : 'Scientific Boundaries & Team'}
               </h2>
-              <p className="mt-2 text-sm text-[var(--ink-muted)]">
-                {lang === 'ar' ? COURSE_META.universityAr : COURSE_META.universityEn},{' '}
-                {lang === 'ar' ? COURSE_META.coordinatorAr : COURSE_META.coordinatorEn}
-              </p>
+              <div className="mt-4 space-y-4">
+                <div>
+                  <p className="text-[11px] font-semibold text-[var(--ink-muted)]">
+                    {lang === 'ar' ? 'الجامعة والكلية' : 'University & Faculty'}
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-[var(--ink)]">
+                    {lang === 'ar' ? COURSE_META.facultyAr : COURSE_META.facultyEn}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[11px] font-semibold text-[var(--ink-muted)]">
+                    {lang === 'ar' ? 'الدكاترة' : 'Doctors'}
+                  </p>
+                  <ul className="mt-1 space-y-1 text-sm text-[var(--ink)]">
+                    {(lang === 'ar' ? COURSE_META.doctorsAr : COURSE_META.doctorsEn).map((doctor) => (
+                      <li key={doctor}>{doctor}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
             <button
               type="button"

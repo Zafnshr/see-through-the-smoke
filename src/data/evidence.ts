@@ -21,6 +21,16 @@ export const COURSE_META = {
   coordinatorAr: 'د. إسراء مصطفى النحاس (مدرس الفارماكولوجي ومنسق موديول الجهاز التنفسي)',
   recognitionEn: 'Recognition Session: Dr. Nayera, Tuesday, December 29, 2026',
   recognitionAr: 'جلسة التكريم: د. نيرة، الثلاثاء ٢٩ ديسمبر ٢٠٢٦',
+  facultyEn: 'Ain Shams National University (NASU) — Faculty of Medicine',
+  facultyAr: 'جامعة عين شمس الأهلية (NASU) — كلية الطب',
+  doctorsEn: [
+    'Dr. Esraa Mostafa Elnahas — Lecturer of Pharmacology & Module Coordinator',
+    'Dr. Nayera — Organizer of the Smoking Awareness Event, ASU Main Campus',
+  ],
+  doctorsAr: [
+    'د. إسراء مصطفى النحاس — مدرس الفارماكولوجي ومنسقة الموديول',
+    'د. نيرة — منظمة فعالية التوعية بالتدخين في الحرم الرئيسي لجامعة عين شمس',
+  ],
   groupLabelEn: 'Group 2, Subgroup 6',
   groupLabelAr: 'المجموعة ٢، المجموعة الفرعية ٦',
   siteUrl: 'https://see-through-the-smoke.vercel.app',
