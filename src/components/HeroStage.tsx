@@ -97,7 +97,7 @@ export function HeroStage({ lang }: HeroStageProps) {
             ) : (
               <video
                 ref={videoRef}
-                src="/videos/see-through-the-smoke.mp4"
+                src="/videos/see-through-the-smoke.mp4?v=3"
                 poster="/art/video-thumbnail.webp"
                 controls
                 autoPlay
@@ -106,7 +106,7 @@ export function HeroStage({ lang }: HeroStageProps) {
               >
                 <track
                   kind="captions"
-                  src="/videos/see-through-the-smoke.vtt"
+                  src="/videos/see-through-the-smoke.vtt?v=3"
                   srcLang="en"
                   label="English"
                 />
@@ -117,7 +117,7 @@ export function HeroStage({ lang }: HeroStageProps) {
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4 text-sm text-[var(--ink-muted)]">
             <span>{SITE_COPY.hero.filmNote[lang]}</span>
             <a
-              href="/videos/see-through-the-smoke.mp4"
+              href="/videos/see-through-the-smoke.mp4?v=3"
               download="See-Through-the-Smoke.mp4"
               className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink)] hover:text-[var(--accent)]"
             >
